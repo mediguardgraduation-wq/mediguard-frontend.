@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediGuard | Connected Patient</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="caregiver.css" rel="stylesheet">
+<style>
+  /* ============================================================
+     Connected Patient page only.
+     Shell, sidebar, top bar, buttons, pills and toasts come from caregiver.css.
+     Nothing here changes another page.
+     ============================================================ */
+
+  /* ---------- Base shapes used by the blocks below ---------- */
+  .banner .pic, .connected-strip .ok, .stat .ic, .dose-ic { display: flex; align-items: center; justify-content: center; flex: none; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-card); position: relative; overflow: hidden; }
+  .stat .row1 { display: flex; align-items: center; }
+  .stat .ic { border-radius: 50%; }
+  .stat .val { font-weight: 800; letter-spacing: -.3px; line-height: 1.1; }
+  .stat .lbl { color: var(--ink-soft); font-weight: 500; }
+  .stat .bar { position: absolute; left: 10px; right: 10px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; }
+  .sec-head { display: flex; align-items: center; }
+  .sec-head .tile { display: flex; align-items: center; justify-content: center; flex: none; }
+  .sec-head h2 { font-weight: 800; margin: 0; letter-spacing: -.1px; line-height: 1.15; }
+  .sec-head small { display: block; color: var(--ink-soft); line-height: 1.2; font-weight: 500; }
+  .dose-ic { border-radius: 50%; }
+  .dose-name { font-weight: 800; }
+  .dose-time { color: var(--ink-soft); font-weight: 500; }
+
+  /* ---------- Patient banner ---------- */
+  .banner {
+    margin-top: 16px; height: 163px; border-radius: 24px; background: #e5f5eb;
+    display: flex; align-items: center; padding: 0 63px 0 36px;
+    position: relative; overflow: hidden;
+  }
+  .banner .pic {
+    width: 53px; height: 53px; border-radius: 50%; background: #fff; flex: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .banner .txt { margin-left: 18px; min-width: 0; }
+  .banner h1 { font-size: 28px; font-weight: 800; letter-spacing: -.3px; margin: 0; line-height: 1.2; }
+  .banner p { margin: 3px 0 0; font-size: 13px; font-weight: 500; color: #3f5a50; }
+  .banner .meta {
+    margin-top: 11px; display: flex; align-items: center; gap: 8px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: .5px; color: var(--green-dark);
+  }
+  .banner .meta i { width: 7px; height: 7px; border-radius: 50%; background: var(--green-dark); display: block; }
+  .banner .btn-mg { margin-left: auto; width: 156px; height: 43px; padding: 0; font-size: 13px; flex: none; }
+  .banner .art { flex: none; width: 124px; height: 109px; margin-left: 71px; }
+
+  /* ---------- "You're connected" strip ---------- */
+  .connected-strip {
+    margin-top: 16px; height: 68px; border-radius: 20px; background: #e2f3e9;
+    display: flex; align-items: center; gap: 25px; padding: 0 24px 0 18px;
+  }
+  .connected-strip .ok {
+    width: 40px; height: 40px; border-radius: 50%; background: #fff; flex: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .connected-strip .t { font-size: 14.7px; font-weight: 800; line-height: 1.25; }
+  .connected-strip .s { font-size: 12.5px; color: var(--ink-soft); font-weight: 500; margin-top: 3px; }
+
+  /* ---------- Stat cards ---------- */
+  .stats { margin-top: 18px; }
+  .stat { height: 90px; padding: 15px 24px 0; }
+  .stat .row1 { gap: 13px; }
+  .stat .ic { width: 40px; height: 40px; }
+  .stat .val { font-size: 24px; }
+  .stat .lbl { margin-top: 5px; font-size: 12.5px; }
+
+  /* ---------- "Today's doses" heading ---------- */
+  .sec-head { margin: 13px 0 13px; height: 40px; gap: 15px; }
+  .sec-head .tile { width: 30px; height: 30px; border-radius: 50%; background: #eef9f3; }
+  .sec-head h2 { font-size: 16.5px; }
+  .sec-head small { font-size: 11.5px; margin-top: 3px; }
+
+  /* ---------- Dose cards ---------- */
+  .dose-list { display: grid; gap: 6px; }
+  .dose-card { overflow: hidden; }
+  .dose-row { display: flex; align-items: center; height: 86px; padding: 0 22px 0 24px; gap: 26px; }
+  .dose-row .dose-ic { width: 40px; height: 40px; }
+  .dose-row .who { min-width: 0; flex: 1 1 auto; }
+  .dose-name { font-size: 14px; font-weight: 800; line-height: 1.25; }
+  .dose-time { font-size: 11.5px; margin-top: 3px; }
+  .pill.up { background: #eef2f0; color: #5b6b64; }
+  .dose-row .btn-ghost, .dose-row .btn-dark { flex: none; min-width: 92px; justify-content: center; }
+  .dose-detail { padding: 0 22px 18px 90px; font-size: 12.5px; color: var(--ink-soft); }
+  .dose-detail .box {
+    background: #f6fbf8; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px;
+    display: grid; grid-template-columns: repeat(3, auto); gap: 8px 32px; justify-content: start;
+  }
+  .dose-detail b { display: block; color: var(--ink); font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+
+  /* ---------- Check-in alert ---------- */
+  .alert-card {
+    position: relative; margin-top: 24px; min-height: 145px; border-radius: 16px; background: #fef3c5;
+    padding: 20px 200px 22px 38px;
+  }
+  .alert-card .eyebrow {
+    font-size: 10px; font-weight: 800; letter-spacing: .6px; color: var(--amber-ink); text-transform: uppercase;
+  }
+  .alert-card .t { font-size: 14.5px; font-weight: 800; line-height: 1.25; margin-top: 8px; }
+  .alert-card .s { font-size: 11.5px; color: #6b7a5f; font-weight: 500; margin-top: 7px; line-height: 1.7; }
+  .alert-card .btn-mg {
+    position: absolute; right: 20px; bottom: 21px; height: 38px; border-radius: 19px;
+    padding: 0 18px; font-size: 12.5px; gap: 8px;
+  }
+
+  /* ---------- Alert detail modal ---------- */
+  .mg-modal .modal-content { border: 0; border-radius: 20px; box-shadow: 0 24px 60px rgba(12,59,46,.22); }
+  .mg-modal .modal-header { border: 0; padding: 22px 24px 0; }
+  .mg-modal .modal-title { font-size: 18px; font-weight: 800; }
+  .mg-modal .modal-body { padding: 10px 24px 4px; }
+  .mg-modal .modal-footer { border: 0; padding: 8px 24px 22px; gap: 10px; }
+  .mg-modal .fact { display: grid; grid-template-columns: 120px 1fr; gap: 8px 16px; font-size: 13px; color: var(--ink-soft); }
+  .mg-modal .fact b { color: var(--ink); font-weight: 700; }
+  .mg-modal .note { margin-top: 16px; background: #fef3c5; border-radius: 12px; padding: 12px 16px; font-size: 12.5px; color: #6b6a4f; }
+  .mg-modal .btn-mg { height: 40px; border-radius: 20px; padding: 0 20px; font-size: 13px; }
+  .mg-modal .btn-cancel { height: 40px; border-radius: 20px; padding: 0 20px; font-size: 13px; font-weight: 700; border: 1px solid #d9e4de; background: #fff; color: var(--ink); }
+
+  /* ---------- Narrower screens ---------- */
+  /* Breakpoints are set for the shell's 0.9 zoom: the page is laid out at (viewport - 26px) / 0.9,
+     so these fire on the same content widths the design used before the zoom. */
+  @media (max-width: 907.98px) {
+    .banner .art { display: none; }
+    .banner h1 { font-size: 26px; }
+    .banner .btn-mg { width: auto; padding: 0 20px; }
+    .alert-card { padding-right: 170px; }
+  }
+  @media (max-width: 745.98px) {
+    .dose-detail { padding-left: 24px; }
+    .dose-row { gap: 16px; }
+  }
+  @media (max-width: 648.98px) {
+    .banner { height: auto; min-height: 163px; padding: 24px; flex-wrap: wrap; }
+    .banner .btn-mg { margin: 14px 0 0 0; }
+    .banner .txt { margin-left: 14px; }
+    .alert-card { padding: 22px; min-height: 0; }
+    .alert-card .btn-mg { position: static; margin-top: 16px; }
+    .connected-strip { height: auto; padding: 14px 18px; gap: 16px; }
+    .stats { grid-template-columns: 1fr; }
+    .dose-row { height: auto; min-height: 86px; padding: 14px 18px; flex-wrap: wrap; }
+    .dose-row .who { flex: 1 1 140px; }
+    .dose-detail { padding: 0 18px 18px; }
+  }
+</style>
+</head>
+<body data-page="caregiver-connected-patient">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.4 11.1l-9.2 9.2a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9.5v4.2M12 17.2h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.2V12l3.2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 12.2l2.7 2.7 4.9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-card">
+      <div class="brand">
+        <svg width="25" height="27" viewBox="0 0 24 26" fill="none"><path d="M12 1.5l9 3.3v7.2c0 5.4-3.7 9.6-9 12-5.3-2.4-9-6.6-9-12V4.8l9-3.3z" fill="#0f5132"/><path d="M12 8v8M8 12h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>MediGuard</span>
+      </div>
+      <div class="role-pill">CAREGIVER</div>
+
+      <ul class="nav-list">
+        <li><a data-nav class="nav-link-x" href="caregiver-overview.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          Overview</a></li>
+        <li><a data-nav class="nav-link-x" href="caregiver-notifications.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+          Notifications <span class="nav-badge" data-badge>1</span></a></li>
+        <li><a data-nav class="nav-link-x active" href="caregiver-connected-patient.html" aria-current="page">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+          Connected Patient</a></li>
+        <li><a data-nav class="nav-link-x" href="caregiver-settings.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
+          Settings</a></li>
+      </ul>
+
+      <div class="sb-bottom">
+        <div class="privacy-card">
+          <div class="t"><svg width="14" height="15" viewBox="0 0 24 26" fill="none"><path d="M12 1.5l9 3.3v7.2c0 5.4-3.7 9.6-9 12-5.3-2.4-9-6.6-9-12V4.8l9-3.3z" fill="#0f5132"/><path d="M12 8v8M8 12h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Your privacy matters</div>
+          <p>Only approved people can access your information.</p>
+        </div>
+        <button class="signout" data-signout id="signOutBtn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+          <span class="lbl">Sign out</span>
+        </button>
+      </div>
+
+      <svg class="leaf-art" viewBox="0 0 125 90" fill="none">
+        <path d="M0 90V68C30 64 62 58 125 34V90Z" fill="#e0f3ea"/>
+        <path d="M6 90C4 74 12 62 24 54C28 70 22 84 14 90Z" fill="#cdeadd"/>
+        <path d="M43 80C28 64 28 34 43 2C58 34 58 64 43 80Z" fill="#a9dfcb"/>
+        <path d="M36 90C38 74 56 66 78 68C74 82 60 90 46 90Z" fill="#92d3b8"/>
+        <path d="M105 6v22M94 17h22" stroke="#a9dfcb" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <div class="topbar">
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-bs-toggle="dropdown" data-bs-offset="0,10" aria-expanded="false" aria-label="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+          <span class="bell-badge" data-badge>1</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end mg-menu" style="min-width:290px">
+          <li class="menu-head">Notifications</li>
+          <li><a class="dropdown-item" href="caregiver-notifications.html"><span class="dot"></span><span><span data-cg="alertTitle">Mousa has an unconfirmed dose</span><span class="sub">His <span data-cg="lateTime">2:00 PM</span> dose wasn't confirmed</span></span></a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="caregiver-notifications.html">View all notifications</a></li>
+        </ul>
+      </div>
+      <div class="dropdown">
+        <button class="user-btn" type="button" data-bs-toggle="dropdown" data-bs-offset="0,10" aria-expanded="false">
+          <span class="avatar" data-cg="caregiver.initials">ZE</span>
+          <span class="user-name" data-cg="caregiver.short">Zohour Essa</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3f5a50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end mg-menu">
+          <li class="menu-head">Caregiver account</li>
+          <li><a class="dropdown-item" href="caregiver-settings.html">Account settings</a></li>
+          <li><a class="dropdown-item" href="caregiver-connected-patient.html">Connected patient</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="#" data-signout id="menuSignOut">Sign out</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ---------- Patient banner ---------- -->
+    <section class="banner">
+      <div class="pic">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2c7a5f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></svg>
+      </div>
+      <div class="txt">
+        <h1 data-cg="patient.name">Mousa Hassan</h1>
+        <p>Connected patient &middot; <span data-cg="patient.id">MG-001</span></p>
+        <div class="meta"><i></i><span data-cg="patientMeta">1 CONNECTED PATIENT &middot; UPDATED 8:00 AM</span></div>
+      </div>
+      <button class="btn-mg" id="bannerReminder" type="button">
+        <span class="lbl">Send reminder</span>
+        <svg width="15" height="15"><use href="#i-arrow"/></svg>
+      </button>
+      <svg class="art" viewBox="0 0 124 109" fill="none" aria-hidden="true">
+        <rect width="124" height="109" rx="24" fill="#eaf7f1"/>
+        <rect x="101" y="74" width="23" height="35" rx="10" fill="#d9f0e4"/>
+        <circle cx="49" cy="53" r="18" fill="#2b6b52"/>
+        <path d="M22 97c0-19 12-31 27-31s27 12 27 31H22z" fill="#2b6b52"/>
+        <circle cx="90" cy="48" r="14" fill="#8fd3b4"/>
+        <path d="M74 97c0-16 7-29 16-29s16 13 16 29H74z" fill="#8fd3b4"/>
+        <path d="M103.5 31.5S86 21.5 86 13c0-5.5 4.3-9 8.8-9 3.8 0 6.8 2.2 8.7 5.2 1.9-3 4.9-5.2 8.7-5.2 4.5 0 8.8 3.5 8.8 9 0 8.5-17.5 18.5-17.5 18.5z" fill="#f5b942"/>
+      </svg>
+    </section>
+
+    <!-- ---------- Connected strip ---------- -->
+    <section class="connected-strip">
+      <div class="ok"><svg width="20" height="20" style="color:#0f5132"><use href="#i-check"/></svg></div>
+      <div>
+        <div class="t">You're connected to <span data-cg="patient.first">Mousa</span></div>
+        <div class="s">He approved your invitation. You can now see his doses and reminders.</div>
+      </div>
+    </section>
+
+    <!-- ---------- Stats ---------- -->
+    <section class="stats">
+      <div class="stat">
+        <div class="row1">
+          <div class="ic" style="background:#e8f4ef"><svg width="21" height="21" style="color:#2c7a5f"><use href="#i-clip"/></svg></div>
+          <div class="val" data-cg="dosesToday">3</div>
+        </div>
+        <div class="lbl">Doses today</div>
+        <div class="bar" style="background:var(--green)"></div>
+      </div>
+      <div class="stat">
+        <div class="row1">
+          <div class="ic" style="background:#fbedd6"><svg width="21" height="21" style="color:#d9912a"><use href="#i-alert"/></svg></div>
+          <div class="val" data-cg="needsCheckIn">1</div>
+        </div>
+        <div class="lbl">Needs a check-in</div>
+        <div class="bar" style="background:var(--amber)"></div>
+      </div>
+      <div class="stat">
+        <div class="row1">
+          <div class="ic" style="background:#dfe9fb"><svg width="21" height="21" style="color:#4a80d0"><use href="#i-check-circle"/></svg></div>
+          <div class="val" data-cg="weekPercent">92%</div>
+        </div>
+        <div class="lbl">This week</div>
+        <div class="bar" style="background:var(--blue)"></div>
+      </div>
+    </section>
+
+    <!-- ---------- Today's doses ---------- -->
+    <div class="sec-head">
+      <div class="tile"><svg width="19" height="19" style="color:#2c7a5f"><use href="#i-clip"/></svg></div>
+      <div>
+        <h2>Today's doses</h2>
+        <small>His schedule for today.</small>
+      </div>
+    </div>
+
+    <div class="dose-list">
+      <!-- Morning -->
+      <div class="card-w dose-card" id="morningCard">
+        <div class="dose-row" data-cg-med="0">
+          <div class="dose-ic" style="background:#e8f4ef"><svg width="21" height="21" style="color:#2c7a5f"><use href="#i-clip"/></svg></div>
+          <div class="who">
+            <div class="dose-name" data-cg-field="name">Morning dose</div>
+            <div class="dose-time" data-cg-field="timeLine">8:00 AM &middot; confirmed</div>
+          </div>
+          <span class="pill ok" data-cg-field="chip">Confirmed</span>
+          <button class="btn-ghost" type="button" data-open="morningDetail" aria-expanded="false" aria-controls="morningDetail">Open
+            <svg class="chev" width="15" height="15"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="collapse" id="morningDetail">
+          <div class="dose-detail">
+            <div class="box">
+              <div>Status<b data-cg="confirmedBy">Confirmed by Mousa</b></div>
+              <div>Scheduled<b data-cg="meds.0.time">8:00 AM</b></div>
+              <div>Taken at<b data-cg="meds.0.takenAt">8:04 AM</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Afternoon -->
+      <div class="card-w dose-card" id="afternoonCard">
+        <div class="dose-row" data-cg-med="1">
+          <div class="dose-ic" style="background:#fbefc5"><svg width="21" height="21" style="color:#d9912a"><use href="#i-alert"/></svg></div>
+          <div class="who">
+            <div class="dose-name" data-cg-field="name">Afternoon dose</div>
+            <div class="dose-time" data-cg-field="timeLine">2:00 PM &middot; not confirmed yet</div>
+          </div>
+          <span class="pill no" data-cg-field="chip">Unconfirmed</span>
+          <button class="btn-dark" type="button" data-remind>
+            <span class="lbl">Send reminder</span>
+            <svg width="15" height="15" class="ico"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Evening -->
+      <div class="card-w dose-card" id="eveningCard">
+        <div class="dose-row" data-cg-med="2">
+          <div class="dose-ic" style="background:#e2e9fe"><svg width="21" height="21" style="color:#4a6fd4"><use href="#i-clock"/></svg></div>
+          <div class="who">
+            <div class="dose-name" data-cg-field="name">Evening dose</div>
+            <div class="dose-time" data-cg-field="timeLine">8:00 PM &middot; later today</div>
+          </div>
+          <span class="pill up" data-cg-field="chip">Upcoming</span>
+          <button class="btn-ghost" type="button" data-open="eveningDetail" aria-expanded="false" aria-controls="eveningDetail">Open
+            <svg class="chev" width="15" height="15"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="collapse" id="eveningDetail">
+          <div class="dose-detail">
+            <div class="box">
+              <div>Status<b data-cg="nextStatus">Upcoming</b></div>
+              <div>Scheduled<b data-cg="nextDose">8:00 PM</b></div>
+              <div>Reminder<b data-cg="nextReminder">8:10 PM if needed</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- Check-in alert ---------- -->
+    <section class="alert-card" id="alertCard">
+      <div class="eyebrow">Needs a check-in</div>
+      <div class="t" data-cg="alertTitle">Mousa has an unconfirmed dose</div>
+      <div class="s">His <span data-cg="lateTime">2:00 PM</span> dose has passed the grace period.<br>A short nudge usually helps.</div>
+      <button class="btn-mg" type="button" data-bs-toggle="modal" data-bs-target="#alertModal">
+        Review alert
+        <svg width="15" height="15"><use href="#i-arrow"/></svg>
+      </button>
+    </section>
+  </main>
+</div>
+
+<!-- ---------- Alert detail ---------- -->
+<div class="modal fade mg-modal" id="alertModal" tabindex="-1" aria-labelledby="alertModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="alertModalTitle">Unconfirmed dose</h3>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="fact" data-cg-med="1">
+          <span>Patient</span><b data-cg="patient.name">Mousa Hassan</b>
+          <span>Dose</span><b data-cg-field="name">Afternoon dose</b>
+          <span>Scheduled</span><b data-cg-field="time">2:00 PM</b>
+          <span>Grace period</span><b data-cg="lateGraceEnd">Ended 2:30 PM</b>
+          <span>Status</span><b data-cg="lateStatus">Not confirmed</b>
+        </div>
+        <div class="note"><span data-cg="patient.first">Mousa</span> has not confirmed this dose. A reminder is the usual next step. If it is still unconfirmed after that, his doctor sees the same alert.</div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" type="button" data-bs-dismiss="modal">Close</button>
+        <button class="btn-mg" type="button" id="modalReminder">Send reminder</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="caregiver.js"></script>
+<script>
+  /* Connected Patient behaviour */
+  CG.onReady(function () {
+    var toast = CG.toast;
+
+    /* ---- Send reminder (banner button, dose button and alert modal share one action) ---- */
+    var sent = false;
+    var reminderBtns = document.querySelectorAll('[data-remind], #bannerReminder');
+
+    function setSent(btn) {
+      btn.classList.add('sent');
+      btn.setAttribute('aria-disabled', 'true');
+      var lbl = btn.querySelector('.lbl');
+      if (lbl) lbl.textContent = 'Reminder sent';
+      var ico = btn.querySelector('.ico');
+      if (ico) ico.outerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    }
+
+    function sendReminder() {
+      if (sent) return;
+      sent = true;
+      reminderBtns.forEach(function (b) {
+        if (b.classList.contains('btn-mg')) {
+          b.querySelector('.lbl').textContent = 'Reminder sent';
+          b.querySelector('svg').outerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+          b.setAttribute('aria-disabled', 'true');
+          b.disabled = true;
+        } else {
+          setSent(b);
+        }
+      });
+      toast('Reminder sent to ' + CG.data.patient.first + ' for the ' + CG.view.lateTime + ' dose.');
+    }
+
+    reminderBtns.forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        sendReminder();
+      });
+    });
+
+    /* ---- Open / close a dose detail ---- */
+    document.querySelectorAll('[data-open]').forEach(function (btn) {
+      var panel = document.getElementById(btn.getAttribute('data-open'));
+      var bs = new bootstrap.Collapse(panel, { toggle: false });
+      panel.addEventListener('show.bs.collapse', function () { btn.setAttribute('aria-expanded', 'true'); });
+      panel.addEventListener('hide.bs.collapse', function () { btn.setAttribute('aria-expanded', 'false'); });
+      btn.addEventListener('click', function () { bs.toggle(); });
+    });
+
+    /* ---- Alert modal: send reminder from inside the dialog ---- */
+    var modalEl = document.getElementById('alertModal');
+    var modalReminder = document.getElementById('modalReminder');
+    modalReminder.addEventListener('click', function () {
+      sendReminder();
+      bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+    });
+  });
+</script>
+</body>
+</html>

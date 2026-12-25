@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediGuard - New Prescription</title>
+
+    <link rel="stylesheet" href="doctor.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- ========== SIDEBAR ========== -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <h2>🛡️ MediGuard</h2>
+
+            </div>
+
+            <div class="doctor-badge">
+
+                DOCTOR
+
+            </div>
+
+            <nav class="navigation">
+
+                <a href="../Doctor1/index.html" class="nav-link">🏠 Overview</a>
+
+<a href="../Doctor2/index.html" class="nav-link">👥 My Patients</a>
+
+<a href="../Doctor10/index.html" class="nav-link">👤 Follow Requests</a>
+
+<a href="../Doctor4/index.html" class="nav-link">📋 Prescriptions</a>
+
+<a href="../Doctor6/index.html" class="nav-link">🛡️ Interaction Checker</a>
+
+<a href="../Doctor11/index.html" class="nav-link">🔔 Notifications</a>
+
+            </nav>
+
+            <!-- PRIVACY BOX -->
+
+            <div class="privacy-box">
+
+                <h4>🛡️ Your privacy matters</h4>
+
+                <p>
+
+                    Only approved people can access your information.
+
+                </p>
+
+            </div>
+
+            <!-- SIGN OUT -->
+
+            <button class="sign-out">
+
+                ⇥ Sign out
+
+            </button>
+
+        </aside>
+
+        <!-- ========== MAIN CONTENT ========== -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="top-bar">
+
+                <div class="doctor-info">
+
+                    <div class="notification">
+
+                        🔔
+
+                        <span>3</span>
+
+                    </div>
+
+                    <div class="doctor-avatar">
+
+                        EA
+
+                    </div>
+
+                    <h4>Dr. Eman Abou Gabal</h4>
+
+                </div>
+
+            </header>
+
+            <!-- ========== PAGE HEADER ========== -->
+
+            <section class="page-banner">
+
+                <div class="banner-icon">
+
+                    📋
+
+                </div>
+
+                <div class="banner-text">
+
+                    <h1>New prescription</h1>
+
+                    <p>
+
+                        Write it, check interactions, then send it to the pharmacy.
+
+                    </p>
+
+                </div>
+
+                <button class="cancel-top-btn">
+
+                    Cancel →
+
+                </button>
+
+                <div class="banner-illustration">
+
+                    <div class="document-icon">
+
+                        <span></span>
+
+                        <span></span>
+
+                        <span></span>
+
+                    </div>
+
+                    <span class="document-star">✦</span>
+
+                    <span class="document-leaf"></span>
+
+                </div>
+
+            </section>
+
+            <!-- ========== PRESCRIPTION CONTENT ========== -->
+
+            <section class="prescription-layout">
+
+                <!-- LEFT: PRESCRIPTION FORM -->
+
+                <div class="prescription-card">
+
+                    <div class="card-heading">
+
+                        <h3>Prescription details</h3>
+
+                        <p>
+
+                            Write it, check interactions, then send it to the pharmacy.
+
+                        </p>
+
+                    </div>
+
+                    <form id="prescriptionForm">
+
+                        <!-- PATIENT -->
+
+                        <div class="form-group">
+
+                            <label for="patient">Patient</label>
+
+                            <select id="patient" required>
+
+                                <option value="Mousa Hassan">
+
+                                    Mousa Hassan · MG-001
+
+                                </option>
+
+                                <option value="Zahoor Ahmed">
+
+                                    Zahoor Ahmed · MG-002
+
+                                </option>
+
+                                <option value="Salma Youssef">
+
+                                    Salma Youssef · MG-003
+
+                                </option>
+
+                                <option value="Karim Adel">
+
+                                    Karim Adel · MG-004
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- MEDICATION -->
+
+                        <div class="form-group">
+
+                            <label for="medication">Medication</label>
+
+                            <input
+
+                                type="text"
+
+                                id="medication"
+
+                                value="Medicine C · 5 mg"
+
+                                required
+
+                            >
+
+                        </div>
+
+                        <!-- DIRECTIONS -->
+
+                        <div class="form-group">
+
+                            <label for="directions">Directions</label>
+
+                            <input
+
+                                type="text"
+
+                                id="directions"
+
+                                value="Once daily · morning"
+
+                                required
+
+                            >
+
+                        </div>
+
+                        <!-- DURATION -->
+
+                        <div class="form-group">
+
+                            <label for="duration">Duration</label>
+
+                            <input
+
+                                type="text"
+
+                                id="duration"
+
+                                value="30 days"
+
+                                required
+
+                            >
+
+                        </div>
+
+                        <!-- FORM BUTTONS -->
+
+                        <div class="form-actions">
+
+                            <button
+
+                                type="button"
+
+                                class="cancel-btn"
+
+                                id="cancelBtn"
+
+                            >
+
+                                Cancel
+
+                            </button>
+
+                            <button
+
+                                type="submit"
+
+                                class="approve-btn"
+
+                            >
+
+                                Check and approve →
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- RIGHT SIDE -->
+
+                <div class="right-column">
+
+                    <!-- INTERACTION CHECK -->
+
+                    <div class="check-card">
+
+                        <span class="check-label">
+
+                            CHECK
+
+                        </span>
+
+                        <h3>
+
+                            Interaction check runs on approve
+
+                        </h3>
+
+                        <p>
+
+                            Nothing is sent until the check
+
+                            passes and you approve.
+
+                        </p>
+
+                    </div>
+
+                    <!-- BEFORE YOU SEND -->
+
+                    <div class="summary-card">
+
+                        <h3>Before you send</h3>
+
+                        <p class="summary-subtitle">
+
+                            A summary of this prescription.
+
+                        </p>
+
+                        <div class="summary-row">
+
+                            <span>Patient</span>
+
+                            <strong id="summaryPatient">
+
+                                Mousa Hassan
+
+                            </strong>
+
+                        </div>
+
+                        <div class="summary-row">
+
+                            <span>Current medications</span>
+
+                            <strong>
+
+                                3 active
+
+                            </strong>
+
+                        </div>
+
+                        <div class="summary-row">
+
+                            <span>Allergies on file</span>
+
+                            <strong>
+
+                                Penicillin
+
+                            </strong>
+
+                        </div>
+
+                        <div class="summary-row">
+
+                            <span>Last prescription</span>
+
+                            <strong>
+
+                                Medicine B · 12 Nov
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

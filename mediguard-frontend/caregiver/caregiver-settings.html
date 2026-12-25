@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediGuard | Caregiver Account settings</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="caregiver.css" rel="stylesheet">
+<style>
+  /* Account settings page rules only. Shell, sidebar, top bar, buttons and toasts live in caregiver.css */
+
+  /* This frame puts the content column a little further in than the other pages */
+  @media (min-width: 908px) {
+    .main { padding-left: 52px; padding-right: 33px; }
+  }
+  /* The frame has no bell row, but the shell keeps it: give it a short row so the banner still starts at 40px */
+  .main { padding-top: 0; }
+  .topbar { height: 40px; }
+
+  /* ---------- Banner ---------- */
+  .banner {
+    margin-top: 0; height: 166px; border-radius: 24px; background: #e3f5ec;
+    display: flex; align-items: center; padding: 0 63px 0 40px; position: relative; overflow: hidden;
+  }
+  .gear-circle {
+    width: 49px; height: 49px; border-radius: 50%; background: #fff; flex: none;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+  }
+  .banner .txt { margin-left: 21px; margin-bottom: 50px; min-width: 0; }
+  .banner h1 { font-size: 30px; font-weight: 800; letter-spacing: -.4px; line-height: 1.2; margin: 0; color: var(--ink); }
+  .banner p { margin: 3px 0 0; font-size: 13px; font-weight: 500; color: #3f5a50; }
+  .banner-btn {
+    margin-left: auto; height: 42px; padding: 0 16px; font-size: 13.5px; border-radius: 14px; flex: none;
+  }
+  .banner-btn .arw { margin-left: 1px; }
+  .banner .art { margin-left: 81px; flex: none; overflow: visible; }
+
+  /* ---------- Two column body ---------- */
+  .settings-grid {
+    display: grid; grid-template-columns: minmax(0, 1.323fr) minmax(0, 1fr);
+    column-gap: 28px; margin-top: 26px; align-items: start;
+  }
+  .stack > * + * { margin-top: 24px; }
+
+  /* ---------- Cards ---------- */
+  .pad-card { padding: 18px 24px 20px; }
+  .alerts-card { padding-bottom: 28px; }
+  .card-h2 { font-size: 16.5px; font-weight: 800; letter-spacing: -.1px; line-height: 22px; margin: 0; color: var(--ink); }
+  .card-sub {
+    font-size: 12px; font-weight: 500; color: var(--ink-soft); margin: 4px 0 0; line-height: 16px;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+  .rows { margin-top: 10px; }
+  .drow {
+    min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .drow:last-child { border-bottom: 0; }
+  .drow .k {
+    font-size: 12.5px; font-weight: 500; color: var(--muted); flex: none;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+  .drow .v { font-size: 12.5px; font-weight: 700; color: var(--ink); text-align: right; word-break: break-word; }
+  .card-actions { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .card-actions .btn-ghost, .card-actions .btn-dark { height: 38px; }
+
+  /* ---------- Edit mode ---------- */
+  .drow.field { min-height: 56px; align-items: center; gap: 18px; }
+  .drow.field .k { font-size: 12.5px; }
+  .field-wrap { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+  .inp {
+    width: 100%; max-width: 330px; height: 34px; border: 1px solid #d9e4de; border-radius: 10px;
+    padding: 0 11px; font-size: 12.5px; font-weight: 600; color: var(--ink); background: #fff;
+    text-align: right; outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  .inp:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(47,163,107,.16); }
+  .inp:disabled { background: #f5f9f7; color: var(--muted); font-weight: 500; }
+  .inp.is-invalid { border-color: #e03131; box-shadow: 0 0 0 3px rgba(224,49,49,.1); }
+  .err { font-size: 11px; font-weight: 600; color: #c92a2a; min-height: 0; line-height: 1.2; }
+  .err:empty { display: none; }
+
+  /* ---------- Alerts card ---------- */
+  .alert-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 60px; }
+  .alert-row .t { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .alert-row .s {
+    font-size: 12px; font-weight: 500; color: var(--ink-soft); margin-top: 2px; line-height: 1.3;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+  .switch {
+    width: 38px; height: 22px; border-radius: 11px; border: 0; padding: 0; flex: none; cursor: pointer;
+    background: #e3e9e6; position: relative; transition: background .18s;
+  }
+  .switch .knob {
+    position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 2px rgba(12,59,46,.22); transition: transform .18s;
+  }
+  .switch[aria-checked="true"] { background: #176b55; }
+  .switch[aria-checked="true"] .knob { transform: translateX(16px); }
+  .switch:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+  /* ---------- Privacy note ---------- */
+  .note-card {
+    margin-top: 25px; background: var(--mint); border-radius: var(--radius-card); min-height: 83px;
+    display: flex; align-items: center; gap: 16px; padding: 16px 24px;
+  }
+  .note-card .ic { flex: none; display: flex; }
+  .note-card .t { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+  .note-card .s {
+    font-size: 11.5px; font-weight: 500; color: var(--ink-soft); margin-top: 3px; line-height: 1.3;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  @media (max-width: 907.98px) {
+    .banner { padding: 0 28px; }
+    .banner .art { display: none; }
+    .banner h1 { font-size: 26px; }
+  }
+  @media (max-width: 745.98px) {
+    .banner { height: auto; min-height: 150px; padding: 22px 24px; flex-wrap: wrap; }
+    .banner .gear-circle, .banner .txt { margin-bottom: 0; }
+    .banner .txt { margin-left: 16px; margin-right: 14px; }
+    .banner h1 { font-size: 24px; }
+    .banner-btn { margin: 14px 0 0; }
+    .settings-grid { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+    .note-card { margin-top: 24px; }
+  }
+</style>
+</head>
+<body data-page="caregiver-settings">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.4 11.1l-9.2 9.2a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-card">
+      <div class="brand">
+        <svg width="25" height="27" viewBox="0 0 24 26" fill="none"><path d="M12 1.5l9 3.3v7.2c0 5.4-3.7 9.6-9 12-5.3-2.4-9-6.6-9-12V4.8l9-3.3z" fill="#0f5132"/><path d="M12 8v8M8 12h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>MediGuard</span>
+      </div>
+      <div class="role-pill">CAREGIVER</div>
+
+      <ul class="nav-list">
+        <li><a data-nav class="nav-link-x" href="caregiver-overview.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          Overview</a></li>
+        <li><a data-nav class="nav-link-x" href="caregiver-notifications.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+          Notifications <span class="nav-badge" data-badge>1</span></a></li>
+        <li><a data-nav class="nav-link-x" href="caregiver-connected-patient.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+          Connected Patient</a></li>
+        <li><a data-nav class="nav-link-x active" href="caregiver-settings.html" aria-current="page">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
+          Settings</a></li>
+      </ul>
+
+      <div class="sb-bottom">
+        <div class="privacy-card">
+          <div class="t"><svg width="14" height="15" viewBox="0 0 24 26" fill="none"><path d="M12 1.5l9 3.3v7.2c0 5.4-3.7 9.6-9 12-5.3-2.4-9-6.6-9-12V4.8l9-3.3z" fill="#0f5132"/><path d="M12 8v8M8 12h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Your privacy matters</div>
+          <p>Only approved people can access your information.</p>
+        </div>
+        <button class="signout" data-signout id="signOutBtn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+          <span class="lbl">Sign out</span>
+        </button>
+      </div>
+
+      <svg class="leaf-art" viewBox="0 0 125 90" fill="none">
+        <path d="M0 90V68C30 64 62 58 125 34V90Z" fill="#e0f3ea"/>
+        <path d="M6 90C4 74 12 62 24 54C28 70 22 84 14 90Z" fill="#cdeadd"/>
+        <path d="M43 80C28 64 28 34 43 2C58 34 58 64 43 80Z" fill="#a9dfcb"/>
+        <path d="M36 90C38 74 56 66 78 68C74 82 60 90 46 90Z" fill="#92d3b8"/>
+        <path d="M105 6v22M94 17h22" stroke="#a9dfcb" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <div class="topbar">
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-bs-toggle="dropdown" data-bs-offset="0,10" aria-expanded="false" aria-label="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+          <span class="bell-badge" data-badge>1</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end mg-menu" style="min-width:290px">
+          <li class="menu-head">Notifications</li>
+          <li><a class="dropdown-item" href="caregiver-notifications.html"><span class="dot"></span><span><span data-cg="alertTitle">Mousa has an unconfirmed dose</span><span class="sub">The <span data-cg="lateTime">2:00 PM</span> dose wasn't confirmed</span></span></a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="caregiver-notifications.html">View all notifications</a></li>
+        </ul>
+      </div>
+      <div class="dropdown">
+        <button class="user-btn" type="button" data-bs-toggle="dropdown" data-bs-offset="0,10" aria-expanded="false">
+          <span class="avatar" data-cg="caregiver.initials">ZE</span>
+          <span class="user-name" data-cg="caregiver.short">Zohour Essa</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3f5a50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end mg-menu">
+          <li class="menu-head">Caregiver account</li>
+          <li><a class="dropdown-item" href="caregiver-settings.html">Account settings</a></li>
+          <li><a class="dropdown-item" href="caregiver-connected-patient.html">Connected patient</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="#" data-signout id="menuSignOut">Sign out</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="banner">
+      <div class="gear-circle">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#176b55" stroke-width="2.3" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3.5"/>
+          <path d="M12 2.4v3.1M12 18.5v3.1M2.4 12h3.1M18.5 12h3.1M5.2 5.2l2.2 2.2M16.6 16.6l2.2 2.2M18.8 5.2l-2.2 2.2M7.4 16.6l-2.2 2.2"/>
+        </svg>
+      </div>
+      <div class="txt">
+        <h1>Account settings</h1>
+        <p>Your details and what you get told about.</p>
+      </div>
+      <button class="btn-mg banner-btn" id="saveChanges" type="button">
+        Save changes
+        <svg class="arw" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>
+      </button>
+      <svg class="art" width="114" height="112" viewBox="0 0 114 112" fill="none" aria-hidden="true">
+        <rect width="114" height="112" rx="18" fill="#d8f1e6"/>
+        <circle cx="62" cy="55" r="28.6" fill="#fff" stroke="#176b55" stroke-width="3.2"/>
+        <circle cx="62" cy="55" r="9.8" fill="#fff" stroke="#176b55" stroke-width="2.8"/>
+        <g stroke="#176b55" stroke-width="2.6" stroke-linecap="round">
+          <path d="M62 21V15"/><path d="M62 89v6"/>
+          <path d="M28 55h-6"/><path d="M96 55h6"/>
+          <path d="M37.96 30.96L33.72 26.72"/><path d="M86.04 30.96l4.24-4.24"/>
+          <path d="M37.96 79.04l-4.24 4.24"/><path d="M86.04 79.04l4.24 4.24"/>
+        </g>
+        <path d="M70 75C84 73 99 88 104 109C90 108 74 94 70 75Z" fill="#b7e4d3"/>
+        <path d="M114.5 1.25l2.7 7.2 7.2 2.7-7.2 2.7-2.7 7.2-2.7-7.2-7.2-2.7 7.2-2.7z" fill="#f2b94a"/>
+      </svg>
+    </section>
+
+    <div class="settings-grid">
+      <!-- ============ LEFT COLUMN ============ -->
+      <div class="stack">
+        <section class="card-w pad-card" aria-labelledby="detailsTitle">
+          <h2 class="card-h2" id="detailsTitle">Your details</h2>
+          <p class="card-sub">Used when <span data-cg="patient.first">Mousa</span> reviews who has access.</p>
+
+          <!-- read mode -->
+          <div class="rows" id="detailRows">
+            <div class="drow"><span class="k">Full name</span><span class="v" data-cg="caregiver.name">Zohour Mohamed Essa</span></div>
+            <div class="drow"><span class="k">Caregiver ID</span><span class="v" data-cg="caregiver.id">CG-001</span></div>
+            <div class="drow"><span class="k">Email</span><span class="v" data-cg="caregiver.email">zohour.essa@example.com</span></div>
+            <div class="drow"><span class="k">Phone</span><span class="v" data-cg="caregiver.phone">+20 109 328 5114</span></div>
+          </div>
+
+          <!-- edit mode -->
+          <form class="rows" id="detailForm" novalidate hidden>
+            <div class="drow field">
+              <label class="k" for="fName">Full name</label>
+              <div class="field-wrap">
+                <input class="inp" id="fName" name="name" type="text" autocomplete="name">
+                <span class="err" id="eName" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="drow field">
+              <label class="k" for="fId">Caregiver ID</label>
+              <div class="field-wrap">
+                <input class="inp" id="fId" name="id" type="text" disabled>
+              </div>
+            </div>
+            <div class="drow field">
+              <label class="k" for="fEmail">Email</label>
+              <div class="field-wrap">
+                <input class="inp" id="fEmail" name="email" type="email" autocomplete="email">
+                <span class="err" id="eEmail" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="drow field">
+              <label class="k" for="fPhone">Phone</label>
+              <div class="field-wrap">
+                <input class="inp" id="fPhone" name="phone" type="tel" autocomplete="tel">
+                <span class="err" id="ePhone" aria-live="polite"></span>
+              </div>
+            </div>
+          </form>
+
+          <div class="card-actions">
+            <button class="btn-ghost" id="editBtn" type="button">Edit details</button>
+            <button class="btn-dark" id="saveBtn" type="submit" form="detailForm" hidden>Save</button>
+            <button class="btn-ghost" id="cancelBtn" type="button" hidden>Cancel</button>
+          </div>
+        </section>
+
+        <section class="card-w pad-card" aria-labelledby="accessTitle">
+          <h2 class="card-h2" id="accessTitle">Access</h2>
+          <p class="card-sub">What you can see.</p>
+          <div class="rows">
+            <div class="drow"><span class="k">Patient</span><span class="v" data-cg="patientLine">Mousa Hassan &middot; MG-001</span></div>
+            <div class="drow"><span class="k">Can see</span><span class="v" data-cg="access">Doses and reminders</span></div>
+            <div class="drow"><span class="k">Connected since</span><span class="v" data-cg="connectedSince">12 Nov 2026</span></div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-ghost" href="caregiver-connected-patient.html">View access</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ RIGHT COLUMN ============ -->
+      <div>
+        <section class="card-w pad-card alerts-card" aria-labelledby="alertsTitle">
+          <h2 class="card-h2" id="alertsTitle">Alerts</h2>
+          <p class="card-sub">What you get told about.</p>
+
+          <div class="rows">
+            <div class="alert-row">
+              <div>
+                <div class="t" id="lblDose">Dose reminders</div>
+                <div class="s">10 minutes before each dose</div>
+              </div>
+              <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="lblDose" data-alert="dose">
+                <span class="knob"></span>
+              </button>
+            </div>
+            <div class="alert-row">
+              <div>
+                <div class="t" id="lblUnconfirmed">Unconfirmed dose alerts</div>
+                <div class="s">When a dose passes the grace period</div>
+              </div>
+              <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="lblUnconfirmed" data-alert="unconfirmed">
+                <span class="knob"></span>
+              </button>
+            </div>
+            <div class="alert-row">
+              <div>
+                <div class="t" id="lblWeekly">Weekly summary</div>
+                <div class="s">Every Sunday evening</div>
+              </div>
+              <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="lblWeekly" data-alert="weekly">
+                <span class="knob"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="note-card">
+          <span class="ic">
+            <svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="#176b55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 1.6l9 3.4v6.4c0 5.2-3.6 9.3-9 11.4-5.4-2.1-9-6.2-9-11.4V5l9-3.4z"/>
+            </svg>
+          </span>
+          <div>
+            <div class="t" data-cg="privacyTitle">You only see what Mousa approves</div>
+            <div class="s" data-cg="privacySubName">Mousa can remove your access at any time.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="caregiver.js"></script>
+<script>
+/* Account settings behaviour: editable details, alert switches, saved in this browser */
+CG.onReady(function () {
+  var ALERTS_KEY = 'cg-settings-alerts';
+  var DEFAULT_ALERTS = { dose: true, unconfirmed: true, weekly: false };
+
+  function load(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (!raw) return fallback;
+      var saved = JSON.parse(raw);
+      return Object.assign({}, fallback, saved);
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function save(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage off: page still works */ }
+  }
+
+  var alerts = load(ALERTS_KEY, DEFAULT_ALERTS);
+
+  /* ---------- read mode ---------- */
+  var detailRows = document.getElementById('detailRows');
+  var detailForm = document.getElementById('detailForm');
+  var editBtn    = document.getElementById('editBtn');
+  var saveBtn    = document.getElementById('saveBtn');
+  var cancelBtn  = document.getElementById('cancelBtn');
+  var inputs = {
+    name:  document.getElementById('fName'),
+    id:    document.getElementById('fId'),
+    email: document.getElementById('fEmail'),
+    phone: document.getElementById('fPhone')
+  };
+  var errors = {
+    name:  document.getElementById('eName'),
+    email: document.getElementById('eEmail'),
+    phone: document.getElementById('ePhone')
+  };
+
+  /* The caregiver values live in CG.data; CG.bind() fills the rows on load */
+  function caregiver() {
+    return CG.data.caregiver || {};
+  }
+
+  /* Keep the short name and initials in step with a renamed caregiver */
+  function nameParts(full) {
+    var parts = full.trim().split(/\s+/).filter(Boolean);
+    var first = parts[0] || '';
+    var last  = parts.length > 1 ? parts[parts.length - 1] : '';
+    return {
+      first: first,
+      short: last ? first + ' ' + last : first,
+      initials: ((first.charAt(0) || '') + (last.charAt(0) || '')).toUpperCase()
+    };
+  }
+
+  /* ---------- validation ---------- */
+  var RULES = {
+    name: function (v) {
+      if (!v.trim()) return 'Enter your full name.';
+      if (v.trim().length < 2) return 'That name is too short.';
+      if (/^[\d\s]+$/.test(v)) return 'A name cannot be only numbers.';
+      return '';
+    },
+    email: function (v) {
+      if (!v.trim()) return 'Enter your email address.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) return 'Enter a valid email address.';
+      return '';
+    },
+    phone: function (v) {
+      if (!v.trim()) return 'Enter your phone number.';
+      var digits = v.replace(/\D/g, '');
+      if (digits.length < 8) return 'Enter a valid phone number.';
+      if (digits.length > 15) return 'That number is too long.';
+      return '';
+    }
+  };
+
+  function check(field) {
+    var input = inputs[field];
+    var message = RULES[field](input.value);
+    errors[field].textContent = message;
+    input.classList.toggle('is-invalid', !!message);
+    input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    return !message;
+  }
+
+  /* ---------- switch between read and edit ---------- */
+  function openEdit() {
+    var c = caregiver();
+    inputs.name.value  = c.name || '';
+    inputs.id.value    = c.id || '';
+    inputs.email.value = c.email || '';
+    inputs.phone.value = c.phone || '';
+    Object.keys(errors).forEach(function (field) {
+      errors[field].textContent = '';
+      inputs[field].classList.remove('is-invalid');
+      inputs[field].removeAttribute('aria-invalid');
+    });
+    detailRows.hidden = true;
+    detailForm.hidden = false;
+    editBtn.hidden = true;
+    saveBtn.hidden = false;
+    cancelBtn.hidden = false;
+    inputs.name.focus();
+    inputs.name.select();
+  }
+
+  function closeEdit() {
+    detailForm.hidden = true;
+    detailRows.hidden = false;
+    editBtn.hidden = false;
+    saveBtn.hidden = true;
+    cancelBtn.hidden = true;
+  }
+
+  editBtn.addEventListener('click', openEdit);
+  cancelBtn.addEventListener('click', function () {
+    closeEdit();
+    editBtn.focus();
+  });
+
+  detailForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var fields = ['name', 'email', 'phone'];
+    var firstBad = null;
+    fields.forEach(function (field) {
+      var ok = check(field);
+      if (!ok && !firstBad) firstBad = field;
+    });
+    if (firstBad) {
+      inputs[firstBad].focus();
+      return;
+    }
+    var next = Object.assign({}, CG.data);
+    var parts = nameParts(inputs.name.value);
+    next.caregiver = Object.assign({}, caregiver(), {
+      name:     inputs.name.value.trim(),
+      email:    inputs.email.value.trim(),
+      phone:    inputs.phone.value.trim(),
+      first:    parts.first,
+      short:    parts.short,
+      initials: parts.initials
+    });
+    CG.save(next);
+    closeEdit();
+    editBtn.focus();
+    CG.toast('Your details have been saved.');
+  });
+
+  Object.keys(errors).forEach(function (field) {
+    inputs[field].addEventListener('blur', function () {
+      if (inputs[field].value.trim()) check(field);
+    });
+    inputs[field].addEventListener('input', function () {
+      if (inputs[field].classList.contains('is-invalid')) check(field);
+    });
+  });
+
+  detailForm.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') { event.preventDefault(); closeEdit(); editBtn.focus(); }
+  });
+
+  /* ---------- alert switches ---------- */
+  document.querySelectorAll('.switch[data-alert]').forEach(function (sw) {
+    var key = sw.getAttribute('data-alert');
+    sw.setAttribute('aria-checked', alerts[key] ? 'true' : 'false');
+    sw.addEventListener('click', function () {
+      var on = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', on ? 'true' : 'false');
+      alerts[key] = on;
+      save(ALERTS_KEY, alerts);
+    });
+  });
+
+  /* ---------- banner button ---------- */
+  document.getElementById('saveChanges').addEventListener('click', function () {
+    save(ALERTS_KEY, alerts);
+    CG.save(CG.data);
+    CG.toast('Your changes have been saved.');
+  });
+});
+</script>
+</body>
+</html>

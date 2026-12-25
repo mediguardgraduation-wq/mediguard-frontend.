@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediGuard - Patient Record</title>
+
+    <link rel="stylesheet" href="doctor.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- ========== SIDEBAR ========== -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>🛡️ MediGuard</h2>
+            </div>
+
+            <div class="doctor-badge">
+                DOCTOR
+            </div>
+
+            <nav class="navigation">
+
+                <a href="../Doctor1/index.html" class="nav-link">🏠 Overview</a>
+
+<a href="../Doctor2/index.html" class="nav-link">👥 My Patients</a>
+
+<a href="../Doctor10/index.html" class="nav-link">👤 Follow Requests</a>
+
+<a href="../Doctor4/index.html" class="nav-link">📋 Prescriptions</a>
+
+<a href="../Doctor6/index.html" class="nav-link">🛡️ Interaction Checker</a>
+
+<a href="../Doctor11/index.html" class="nav-link">🔔 Notifications</a>
+
+            </nav>
+
+            <!-- PRIVACY BOX -->
+
+            <div class="privacy-box">
+
+                <h4>🛡️ Your privacy matters</h4>
+
+                <p>
+                    Only approved people can access your information.
+                </p>
+
+            </div>
+
+            <!-- SIGN OUT -->
+
+            <button class="sign-out">
+                ⇥ Sign out
+            </button>
+
+        </aside>
+
+
+        <!-- ========== MAIN CONTENT ========== -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="top-bar">
+
+                <div class="doctor-info">
+
+                    <div class="notification">
+                        🔔
+                        <span>3</span>
+                    </div>
+
+                    <div class="doctor-avatar">
+                        EA
+                    </div>
+
+                    <h4>Dr. Eman Abou Gabal</h4>
+
+                </div>
+
+            </header>
+
+
+            <!-- ========== PATIENT HEADER ========== -->
+
+            <section class="patient-banner">
+
+                <div class="patient-main-avatar">
+                    👤
+                </div>
+
+                <div class="patient-banner-info">
+
+                    <h1>Mousa Hassan</h1>
+
+                    <p>
+                        Hypertension · MG-001 · under your care since 12 Nov 2026
+                    </p>
+
+                    <div class="patient-activity-summary">
+
+                        <span class="activity-dot"></span>
+
+                        3 ACTIVE MEDICATIONS · 1 NEEDS REVIEW
+
+                    </div>
+
+                </div>
+
+                <button class="new-prescription-btn">
+                    New prescription →
+                </button>
+
+                <div class="patient-illustration">
+
+                    <span class="illustration-person person-one"></span>
+
+                    <span class="illustration-person person-two"></span>
+
+                    <span class="illustration-person person-three"></span>
+
+                    <span class="illustration-heart">♥</span>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========== STATISTICS ========== -->
+
+            <section class="statistics">
+
+                <!-- ACTIVE MEDICATIONS -->
+
+                <div class="stat-card green-card">
+
+                    <div class="stat-icon">
+                        💊
+                    </div>
+
+                    <div class="stat-info">
+
+                        <h2>3</h2>
+
+                        <p>Active medications</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NEEDS REVIEW -->
+
+                <div class="stat-card yellow-card">
+
+                    <div class="stat-icon">
+                        ⚠️
+                    </div>
+
+                    <div class="stat-info">
+
+                        <h2>1</h2>
+
+                        <p>Needs review</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ADHERENCE -->
+
+                <div class="stat-card blue-card">
+
+                    <div class="stat-icon">
+                        ☑️
+                    </div>
+
+                    <div class="stat-info">
+
+                        <h2>92%</h2>
+
+                        <p>Adherence</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========== MEDICATIONS SECTION ========== -->
+
+            <section class="medications-section">
+
+                <div class="section-heading">
+
+                    <div class="heading-icon">
+                        💊
+                    </div>
+
+                    <div>
+
+                        <h3>Medications</h3>
+
+                        <p>
+                            What this patient is taking now.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MEDICATIONS LIST -->
+
+                <div class="medications-list">
+
+
+                    <!-- MEDICINE A -->
+
+                    <div class="medication-row">
+
+                        <div class="medicine-icon green-medicine">
+                            💊
+                        </div>
+
+                        <div class="medicine-info">
+
+                            <h4>Medicine A</h4>
+
+                            <p>
+                                5 mg · once daily · approved
+                            </p>
+
+                        </div>
+
+                        <span class="medicine-status active-status">
+                            Active
+                        </span>
+
+                    </div>
+
+
+                    <!-- MEDICINE B -->
+
+                    <div class="medication-row">
+
+                        <div class="medicine-icon green-medicine">
+                            💊
+                        </div>
+
+                        <div class="medicine-info">
+
+                            <h4>Medicine B</h4>
+
+                            <p>
+                                250 mg · twice daily · approved
+                            </p>
+
+                        </div>
+
+                        <span class="medicine-status active-status">
+                            Active
+                        </span>
+
+                    </div>
+
+
+                    <!-- MEDICINE D -->
+
+                    <div class="medication-row">
+
+                        <div class="medicine-icon yellow-medicine">
+                            ⚠️
+                        </div>
+
+                        <div class="medicine-info">
+
+                            <h4>Medicine D</h4>
+
+                            <p>
+                                1 tablet · interaction flagged
+                            </p>
+
+                        </div>
+
+                        <span class="medicine-status review-status">
+                            Review
+                        </span>
+
+                        <button class="medicine-review-btn">
+                            Review →
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- ========== RECENT ACTIVITY ========== -->
+
+            <section class="recent-activity-section">
+
+                <div class="section-heading">
+
+                    <div class="heading-icon">
+                        🕒
+                    </div>
+
+                    <div>
+
+                        <h3>Recent activity</h3>
+
+                        <p>
+                            The last few updates on this record.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIVITY LIST -->
+
+                <div class="activity-list">
+
+
+                    <!-- DOSE CONFIRMED -->
+
+                    <div class="activity-row">
+
+                        <div class="activity-icon confirmed-icon">
+                            ☑️
+                        </div>
+
+                        <div class="activity-info">
+
+                            <h4>Dose confirmed</h4>
+
+                            <p>
+                                Medicine A at 8:00 AM · confirmed by patient
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FOLLOW REQUEST -->
+
+                    <div class="activity-row">
+
+                        <div class="activity-icon follow-icon">
+                            ♙
+                        </div>
+
+                        <div class="activity-info">
+
+                            <h4>Follow request</h4>
+
+                        </div>
+
+                        <button class="activity-open-btn">
+                            Open →
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediGuard - Drug Interaction Checker</title>
+
+    <link rel="stylesheet" href="doctor.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- ========== SIDEBAR ========== -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <h2>🛡️ MediGuard</h2>
+
+            </div>
+
+            <div class="doctor-badge">
+
+                DOCTOR
+
+            </div>
+
+            <nav class="navigation">
+
+               <a href="../Doctor1/index.html" class="nav-link">🏠 Overview</a>
+
+<a href="../Doctor2/index.html" class="nav-link">👥 My Patients</a>
+
+<a href="../Doctor10/index.html" class="nav-link">👤 Follow Requests</a>
+
+<a href="../Doctor4/index.html" class="nav-link">📋 Prescriptions</a>
+
+<a href="../Doctor6/index.html" class="nav-link">🛡️ Interaction Checker</a>
+
+<a href="../Doctor11/index.html" class="nav-link">🔔 Notifications</a> 
+            </nav>
+
+            <!-- PRIVACY BOX -->
+
+            <div class="privacy-box">
+
+                <h4>🛡️ Your privacy matters</h4>
+
+                <p>
+
+                    Only approved people can access your information.
+
+                </p>
+
+            </div>
+
+            <!-- SIGN OUT -->
+
+            <button class="sign-out">
+
+                ⇥ Sign out
+
+            </button>
+
+        </aside>
+
+        <!-- ========== MAIN CONTENT ========== -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="top-bar">
+
+                <div class="doctor-info">
+
+                    <div class="notification">
+
+                        🔔
+
+                        <span>3</span>
+
+                    </div>
+
+                    <div class="doctor-avatar">
+
+                        EA
+
+                    </div>
+
+                    <h4>Dr. Eman Abou Gabal</h4>
+
+                    <span class="profile-arrow">⌄</span>
+
+                </div>
+
+            </header>
+
+            <!-- ========== PAGE BANNER ========== -->
+
+            <section class="page-banner">
+
+                <div class="banner-icon">
+
+                    🛡️
+
+                </div>
+
+                <div class="banner-text">
+
+                    <h1>Drug interaction checker</h1>
+
+                    <p>
+
+                        Compare two medications before you prescribe.
+
+                    </p>
+
+                    <div class="limited-label">
+
+                        <span></span>
+
+                        LIMITED RULE SET
+
+                    </div>
+
+                </div>
+
+                <div class="banner-illustration">
+
+                    <div class="shield-art">
+
+                        ✓
+
+                    </div>
+
+                    <span class="banner-plus">+</span>
+
+                    <span class="banner-leaf"></span>
+
+                </div>
+
+            </section>
+
+            <!-- ========== STATISTICS ========== -->
+
+            <section class="statistics">
+
+                <!-- MEDICATIONS CHECKED -->
+
+                <div class="stat-card green-card">
+
+                    <div class="stat-icon">
+
+                        💊
+
+                    </div>
+
+                    <div class="stat-info">
+
+                        <h2>4</h2>
+
+                        <p>Medications checked</p>
+
+                    </div>
+
+                </div>
+
+                <!-- RULE FOUND -->
+
+                <div class="stat-card blue-card">
+
+                    <div class="stat-icon">
+
+                        🛡️
+
+                    </div>
+
+                    <div class="stat-info">
+
+                        <h2>1</h2>
+
+                        <p>Rule found</p>
+
+                    </div>
+
+                </div>
+
+                <!-- NEEDS REVIEW -->
+
+                <div class="stat-card yellow-card">
+
+                    <div class="stat-icon">
+
+                        ⚠️
+
+                    </div>
+
+                    <div class="stat-info">
+
+                        <h2>1</h2>
+
+                        <p>Needs review</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ========== CHECK SECTION ========== -->
+
+            <section class="check-section">
+
+                <!-- SECTION HEADING -->
+
+                <div class="section-heading">
+
+                    <div class="heading-icon">
+
+                        🛡️
+
+                    </div>
+
+                    <div>
+
+                        <h3>Check a combination</h3>
+
+                        <p>
+
+                            Pick the medications you want to compare.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CHECKER CARD -->
+
+                <div class="checker-card">
+
+                    <div class="checker-heading">
+
+                        <h3>Interaction checker</h3>
+
+                        <p>
+
+                            Results come from a limited, documented rule set.
+
+                        </p>
+
+                    </div>
+
+                    <form id="checkerForm">
+
+                        <!-- PATIENT -->
+
+                        <div class="form-group">
+
+                            <label for="patient">
+
+                                PATIENT
+
+                            </label>
+
+                            <select id="patient" required>
+
+                                <option value="Mousa Hassan · MG-001">
+
+                                    Mousa Hassan · MG-001
+
+                                </option>
+
+                                <option value="Zahoor Ahmed · MG-002">
+
+                                    Zahoor Ahmed · MG-002
+
+                                </option>
+
+                                <option value="Salma Youssef · MG-003">
+
+                                    Salma Youssef · MG-003
+
+                                </option>
+
+                                <option value="Karim Adel · MG-004">
+
+                                    Karim Adel · MG-004
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- FIRST MEDICATION -->
+
+                        <div class="form-group">
+
+                            <label for="firstMedication">
+
+                                FIRST MEDICATION
+
+                            </label>
+
+                            <select id="firstMedication" required>
+
+                                <option value="Medicine A">
+
+                                    Medicine A · 5 mg · once daily
+
+                                </option>
+
+                                <option value="Medicine B">
+
+                                    Medicine B · 250 mg · twice daily
+
+                                </option>
+
+                                <option value="Medicine C">
+
+                                    Medicine C · 5 mg · once daily
+
+                                </option>
+
+                                <option value="Medicine D">
+
+                                    Medicine D · 1 tablet
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- SECOND MEDICATION -->
+
+                        <div class="form-group">
+
+                            <label for="secondMedication">
+
+                                SECOND MEDICATION
+
+                            </label>
+
+                            <select id="secondMedication" required>
+
+                                <option value="">
+
+                                    Choose a medication
+
+                                </option>
+
+                                <option value="Medicine A">
+
+                                    Medicine A · 5 mg · once daily
+
+                                </option>
+
+                                <option value="Medicine B">
+
+                                    Medicine B · 250 mg · twice daily
+
+                                </option>
+
+                                <option value="Medicine C">
+
+                                    Medicine C · 5 mg · once daily
+
+                                </option>
+
+                                <option value="Medicine D">
+
+                                    Medicine D · 1 tablet
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- CHECK BUTTON -->
+
+                        <div class="checker-actions">
+
+                            <button type="submit" class="check-btn">
+
+                                Check combination →
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <!-- RESULT MESSAGE -->
+
+                    <div id="resultMessage" class="result-message">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ========== BOTTOM INFORMATION ========== -->
+
+            <section class="bottom-information">
+
+                <!-- LIMITED RULE SET -->
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+
+                        🛡️
+
+                    </div>
+
+                    <div class="info-text">
+
+                        <h4>Limited rule set</h4>
+
+                        <p>
+
+                            Only documented interactions appear.
+
+                            Always apply your own clinical judgment.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CHECKING ADDS A DOSE -->
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+
+                        📋
+
+                    </div>
+
+                    <div class="info-text">
+
+                        <h4>
+
+                            Checking adds a dose or a new medication
+
+                        </h4>
+
+                        <p>
+
+                            Run the checker before you approve
+
+                            any prescription change.
+
+                        </p>
+
+                    </div>
+
+                    <button class="open-prescriptions-btn">
+
+                        Open prescriptions →
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

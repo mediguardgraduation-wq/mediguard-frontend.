@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediGuard - Notifications</title>
+
+    <link rel="stylesheet" href="doctor.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>🛡️ MediGuard</h2>
+            </div>
+
+            <div class="doctor-badge">
+                DOCTOR
+            </div>
+
+            <nav class="navigation">
+
+                <a href="../Doctor1/index.html" class="nav-link">🏠 Overview</a>
+
+<a href="../Doctor2/index.html" class="nav-link">👥 My Patients</a>
+
+<a href="../Doctor10/index.html" class="nav-link">👤 Follow Requests</a>
+
+<a href="../Doctor4/index.html" class="nav-link">📋 Prescriptions</a>
+
+<a href="../Doctor6/index.html" class="nav-link">🛡️ Interaction Checker</a>
+
+<a href="../Doctor11/index.html" class="nav-link">🔔 Notifications</a>
+            </nav>
+
+            <!-- PRIVACY BOX -->
+
+            <div class="privacy-box">
+
+                <h4>🛡️ Your privacy matters</h4>
+
+                <p>
+                    Only approved people can access your information.
+                </p>
+
+            </div>
+
+            <!-- SIGN OUT -->
+
+            <button class="sign-out">
+                ⇥ Sign out
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="top-bar">
+
+                <div class="doctor-info">
+
+                    <div class="notification">
+                        🔔
+                        <span>3</span>
+                    </div>
+
+                    <div class="doctor-avatar">
+                        EA
+                    </div>
+
+                    <h4>Dr. Eman Abou Gabal</h4>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE HEADER -->
+
+            <section class="welcome-section">
+
+                <div class="welcome-icon">
+                    🔔
+                </div>
+
+                <div class="welcome-text">
+
+                    <h1>Notifications</h1>
+
+                    <p>
+                        Access requests, flagged interactions and dose updates.
+                    </p>
+
+                    <small class="new-count" id="newCount">
+                        ● 3 NEW
+                    </small>
+
+                </div>
+
+                <button class="mark-read-btn" id="markAllRead">
+                    Mark all read →
+                </button>
+
+                <div class="welcome-illustration">
+                    🔔 🍃
+                </div>
+
+            </section>
+
+
+            <!-- RECENT SECTION -->
+
+            <section class="notifications-section">
+
+                <div class="section-heading">
+
+                    <div class="heading-icon">
+                        📅
+                    </div>
+
+                    <div>
+                        <h3>Recent</h3>
+                        <p>Newest first.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- NOTIFICATIONS LIST -->
+
+                <div class="notifications-list" id="notificationsList">
+
+
+                    <!-- NOTIFICATION 1 -->
+
+                    <div class="notification-row unread">
+
+                        <div class="notification-icon yellow-icon">
+                            👤
+                        </div>
+
+                        <div class="notification-info">
+
+                            <h4>Follow request</h4>
+
+                            <p>
+                                Salma Youssef asked to follow Mousa Hassan.
+                            </p>
+
+                        </div>
+
+                        <span class="new-badge">
+                            New
+                        </span>
+
+                        <button class="review-btn">
+                            Review →
+                        </button>
+
+                    </div>
+
+
+                    <!-- NOTIFICATION 2 -->
+
+                    <div class="notification-row unread">
+
+                        <div class="notification-icon warning-icon">
+                            ⚠️
+                        </div>
+
+                        <div class="notification-info">
+
+                            <h4>Interaction flagged</h4>
+
+                            <p>
+                                Medicine A + Medicine D · major
+                            </p>
+
+                        </div>
+
+                        <button class="open-btn">
+                            Open →
+                        </button>
+
+                    </div>
+
+
+                    <!-- NOTIFICATION 3 -->
+
+                    <div class="notification-row unread">
+
+                        <div class="notification-icon green-icon">
+                            ✓
+                        </div>
+
+                        <div class="notification-info">
+
+                            <h4>Dose confirmed</h4>
+
+                            <p>
+                                Mousa Hassan confirmed his 8:00 AM dose.
+                            </p>
+
+                        </div>
+
+                        <button class="open-btn">
+                            Open →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- NOTIFICATION PREFERENCES -->
+
+            <section class="preferences-section">
+
+                <div class="preferences-heading">
+
+                    <h3>What you hear about</h3>
+
+                    <p>Change these any time.</p>
+
+                </div>
+
+
+                <!-- ACCESS REQUESTS -->
+
+                <div class="preference-row">
+
+                    <div class="preference-info">
+
+                        <h4>Access requests</h4>
+
+                        <p>
+                            Tell me when a patient asks to follow.
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input type="checkbox" id="accessToggle" checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- INTERACTION ALERTS -->
+
+                <div class="preference-row">
+
+                    <div class="preference-info">
+
+                        <h4>Interaction alerts</h4>
+
+                        <p>
+                            Alert me on every major pair.
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input type="checkbox" id="interactionToggle" checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- DAILY SUMMARY -->
+
+                <div class="preference-row">
+
+                    <div class="preference-info">
+
+                        <h4>Daily summary</h4>
+
+                    </div>
+
+                    <span class="email-label">
+                        Email
+                    </span>
+
+                </div>
+
+
+                <!-- SETTINGS BUTTON -->
+
+                <button class="settings-btn" id="settingsBtn">
+                    Notification settings
+                </button>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

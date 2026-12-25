@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediGuard - Interaction Checker</title>
+
+    <link rel="stylesheet" href="doctor.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <h2>🛡️ MediGuard</h2>
+
+            </div>
+
+            <div class="doctor-badge">
+
+                DOCTOR
+
+            </div>
+
+            <nav class="navigation">
+
+                
+<a href="../Doctor1/index.html" class="nav-link">🏠 Overview</a>
+
+<a href="../Doctor2/index.html" class="nav-link">👥 My Patients</a>
+
+<a href="../Doctor10/index.html" class="nav-link">👤 Follow Requests</a>
+
+<a href="../Doctor4/index.html" class="nav-link">📋 Prescriptions</a>
+
+<a href="../Doctor6/index.html" class="nav-link">🛡️ Interaction Checker</a>
+
+<a href="../Doctor11/index.html" class="nav-link">🔔 Notifications</a>
+                
+
+            </nav>
+
+            <!-- PRIVACY BOX -->
+
+            <div class="privacy-box">
+
+                <h4>🛡️ Your privacy matters</h4>
+
+                <p>
+
+                    Only approved people can access your information.
+
+                </p>
+
+            </div>
+
+            <!-- SIGN OUT -->
+
+            <button class="sign-out">
+
+                ⇥ Sign out
+
+            </button>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- PAGE BANNER -->
+
+            <section class="page-banner">
+
+                <div class="banner-icon">
+
+                    🛡️
+
+                </div>
+
+                <div class="banner-text">
+
+                    <h1>Interaction checker</h1>
+
+                    <p>
+
+                        Check two medications before you approve anything.
+
+                    </p>
+
+                </div>
+
+                <button class="view-rule-btn">
+
+                    View rule set →
+
+                </button>
+
+                <div class="banner-illustration">
+
+                    <div class="shield-art">✓</div>
+
+                    <span class="banner-plus">✦</span>
+
+                    <span class="banner-leaf"></span>
+
+                </div>
+
+            </section>
+
+            <!-- MAIN GRID -->
+
+            <section class="checker-layout">
+
+                <!-- LEFT: TWO MEDICATIONS -->
+
+                <div class="medications-card">
+
+                    <div class="card-heading">
+
+                        <h3>Two medications</h3>
+
+                        <p>
+
+                            Check two medications before you approve anything.
+
+                        </p>
+
+                    </div>
+
+                    <form id="interactionForm">
+
+                        <!-- FIRST MEDICATION -->
+
+                        <div class="form-group">
+
+                            <label for="firstMedication">
+
+                                First medication
+
+                            </label>
+
+                            <select id="firstMedication" required>
+
+                                <option value="Medicine A">
+
+                                    Medicine A · 5 mg
+
+                                </option>
+
+                                <<a href="#" class="nav-link">
+
+                    🏠 Overview
+
+                </a>
+
+                <a href="#" class="nav-link">
+
+                    👥 My Patients
+
+                </a>
+
+                <a href="#" class="nav-link">
+
+                    👤 Follow Requests
+
+                </a>
+
+                <a href="#" class="nav-link">
+
+                    📋 Prescriptionsoption value="Medicine B">
+
+                                    Medicine B · 250 mg
+
+                                </option>
+
+                                <option value="Medicine C">
+
+                                    Medicine C · 5 mg
+
+                                </option>
+
+                                <option value="Medicine D">
+
+                                    Medicine D · 1 tablet
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- SECOND MEDICATION -->
+
+                        <div class="form-group">
+
+                            <label for="secondMedication">
+
+                                Second medication
+
+                            </label>
+
+                            <select id="secondMedication" required>
+
+                                <option value="Medicine D">
+
+                                    Medicine D · 1 tablet
+
+                                </option>
+
+                                <option value="Medicine A">
+
+                                    Medicine A · 5 mg
+
+                                </option>
+
+                                <option value="Medicine B">
+
+                                    Medicine B · 250 mg
+
+                                </option>
+
+                                <option value="Medicine C">
+
+                                    Medicine C · 5 mg
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- CHECK BUTTON -->
+
+                        <div class="form-actions">
+
+                            <button type="submit" class="check-btn">
+
+                                Check interaction →
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <!-- RESULT -->
+
+                    <div id="resultMessage" class="result-message"></div>
+
+                </div>
+
+                <!-- RIGHT SIDE -->
+
+                <div class="right-column">
+
+                    <!-- WARNING CARD -->
+
+                    <div class="warning-card">
+
+                        <span class="warning-label">
+
+                            MAJOR
+
+                        </span>
+
+                        <h3>Major interaction found</h3>
+
+                        <p>
+
+                            Medicine A and Medicine D together raise the
+
+                            risk of bleeding. Review the dose before approving.
+
+                        </p>
+
+                        <button class="review-dose-btn">
+
+                            Review dose →
+
+                        </button>
+
+                    </div>
+
+                    <!-- RULE SET CARD -->
+
+                    <div class="info-card">
+
+                        <div class="info-icon green-icon">
+
+                            📋
+
+                        </div>
+
+                        <div class="info-text">
+
+                            <h4>Rule set</h4>
+
+                            <p>
+
+                                Documented rules only · last reviewed Nov 2026
+
+                            </p>
+
+                        </div>
+
+                        <button class="read-btn" id="ruleSetBtn">
+
+                            Read →
+
+                        </button>
+
+                    </div>
+
+                    <!-- CLINICAL REVIEW CARD -->
+
+                    <div class="info-card">
+
+                        <div class="info-icon purple-icon">
+
+                            📋
+
+                        </div>
+
+                        <div class="info-text">
+
+                            <h4>Clinical review</h4>
+
+                            <p>
+
+                                Every flagged pair needs a clinician decision.
+
+                            </p>
+
+                        </div>
+
+                        <button class="read-btn" id="clinicalBtn">
+
+                            Read →
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

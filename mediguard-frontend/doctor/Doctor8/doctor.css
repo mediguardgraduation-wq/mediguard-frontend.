@@ -1,0 +1,632 @@
+/* =================================
+   1. GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f8f5;
+    color: #19352e;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+    padding: 15px;
+    gap: 20px;
+}
+
+
+/* =================================
+   2. SIDEBAR
+================================= */
+
+.sidebar {
+    width: 215px;
+    min-height: calc(100vh - 30px);
+    background-color: #ffffff;
+    border-radius: 18px;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo h2 {
+    font-size: 20px;
+    color: #173b32;
+}
+
+.doctor-badge {
+    background-color: #e8f3ee;
+    color: #286b56;
+    text-align: center;
+    padding: 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 0 25px 30px;
+}
+
+
+/* =================================
+   3. NAVIGATION
+================================= */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #66736f;
+    padding: 15px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    background-color: #f0f6f3;
+    color: #145c43;
+}
+
+.nav-link.active {
+    background-color: #e7f2ed;
+    color: #194d3b;
+    font-weight: bold;
+}
+
+.notification-count {
+    background-color: #d93636;
+    color: white;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    margin-left: auto;
+}
+
+
+/* =================================
+   4. PRIVACY BOX
+================================= */
+
+.privacy-box {
+    background-color: #e8f3ee;
+    padding: 15px;
+    border-radius: 14px;
+    margin-top: auto;
+    margin-bottom: 12px;
+}
+
+.privacy-box h4 {
+    font-size: 12px;
+    margin-bottom: 8px;
+    color: #174c3a;
+}
+
+.privacy-box p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #718079;
+}
+
+
+/* =================================
+   5. SIGN OUT
+================================= */
+
+.sign-out {
+    background-color: white;
+    border: 1px solid #e1e8e4;
+    border-radius: 12px;
+    padding: 13px;
+    text-align: left;
+    font-weight: bold;
+    color: #34443e;
+    cursor: pointer;
+}
+
+
+/* =================================
+   6. MAIN CONTENT
+================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 5px;
+}
+
+
+/* =================================
+   7. PAGE BANNER
+================================= */
+
+.page-banner {
+    background-color: #e2f3e9;
+    background-image: linear-gradient(
+        110deg,
+        #e1f3e9,
+        #e8f6ee
+    );
+    border-radius: 18px;
+    min-height: 142px;
+    padding: 22px 30px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.banner-icon {
+    width: 52px;
+    height: 52px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.banner-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.banner-text h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.banner-text p {
+    font-size: 12px;
+    color: #718079;
+}
+
+
+/* =================================
+   8. BANNER BUTTON
+================================= */
+
+.view-rule-btn {
+    background-color: #105b40;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 22px;
+    font-weight: bold;
+    font-size: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.3s;
+    margin-right: 15px;
+}
+
+.view-rule-btn:hover {
+    background-color: #174c3a;
+}
+
+
+/* =================================
+   9. BANNER ILLUSTRATION
+================================= */
+
+.banner-illustration {
+    width: 120px;
+    height: 100px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.shield-art {
+    width: 50px;
+    height: 62px;
+    border: 3px solid #21664d;
+    color: #21664d;
+    font-size: 30px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(
+        50% 0,
+        100% 18%,
+        100% 60%,
+        80% 83%,
+        50% 100%,
+        20% 83%,
+        0 60%,
+        0 18%
+    );
+}
+
+.banner-plus {
+    position: absolute;
+    top: -2px;
+    right: 5px;
+    font-size: 25px;
+    color: #e5b34f;
+}
+
+.banner-leaf {
+    position: absolute;
+    width: 30px;
+    height: 43px;
+    background-color: #a5d9bd;
+    border-radius: 100% 0 100% 0;
+    bottom: 3px;
+    right: 10px;
+    transform: rotate(20deg);
+}
+
+
+/* =================================
+   10. CHECKER LAYOUT
+================================= */
+
+.checker-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+
+/* =================================
+   11. MEDICATIONS CARD
+================================= */
+
+.medications-card {
+    background-color: white;
+    border: 1px solid #e7eee9;
+    border-radius: 17px;
+    padding: 22px 20px 20px;
+    min-width: 0;
+}
+
+.card-heading {
+    margin-bottom: 20px;
+}
+
+.card-heading h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.card-heading p {
+    font-size: 11px;
+    color: #7c8882;
+}
+
+
+/* =================================
+   12. FORM GROUPS
+================================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 13px;
+}
+
+.form-group label {
+    font-size: 11px;
+    color: #77847e;
+    margin-bottom: 7px;
+}
+
+.form-group select {
+    width: 100%;
+    height: 39px;
+    padding: 0 12px;
+    border: 1px solid #dfe6e1;
+    border-radius: 11px;
+    background-color: white;
+    color: #263a31;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-group select:focus {
+    border-color: #368468;
+    box-shadow: 0 0 0 3px #e8f3ee;
+}
+
+
+/* =================================
+   13. FORM BUTTON
+================================= */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 33px;
+}
+
+.check-btn {
+    background-color: #105b40;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 25px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    min-width: 185px;
+    transition: 0.3s;
+}
+
+.check-btn:hover {
+    background-color: #174c3a;
+}
+
+
+/* =================================
+   14. RESULT MESSAGE
+================================= */
+
+.result-message {
+    display: none;
+    margin-top: 15px;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.result-message.show {
+    display: block;
+}
+
+.result-message.warning {
+    background-color: #fff3d7;
+    color: #94702d;
+}
+
+.result-message.success {
+    background-color: #e8f3ee;
+    color: #286b56;
+}
+
+
+/* =================================
+   15. RIGHT COLUMN
+================================= */
+
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+
+/* =================================
+   16. WARNING CARD
+================================= */
+
+.warning-card {
+    background-color: #fff2c9;
+    border-radius: 17px;
+    padding: 20px;
+    min-height: 126px;
+    position: relative;
+    padding-right: 18px;
+}
+
+.warning-label {
+    display: block;
+    font-size: 10px;
+    font-weight: bold;
+    color: #a36d27;
+    margin-bottom: 6px;
+}
+
+.warning-card h3 {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.warning-card p {
+    font-size: 10px;
+    line-height: 1.6;
+    color: #82724e;
+    max-width: 85%;
+}
+
+.review-dose-btn {
+    position: absolute;
+    right: 17px;
+    bottom: 17px;
+    background-color: #105b40;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 11px 16px;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.review-dose-btn:hover {
+    background-color: #174c3a;
+}
+
+
+/* =================================
+   17. INFORMATION CARDS
+================================= */
+
+.info-card {
+    background-color: white;
+    border: 1px solid #e7eee9;
+    border-radius: 16px;
+    padding: 17px 19px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 75px;
+}
+
+.info-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.green-icon {
+    background-color: #e4f2eb;
+    color: #286b56;
+}
+
+.purple-icon {
+    background-color: #f2e7fa;
+    color: #9755c4;
+}
+
+.info-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-text h4 {
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.info-text p {
+    font-size: 10px;
+    color: #78847e;
+    line-height: 1.5;
+}
+
+
+/* =================================
+   18. READ BUTTON
+================================= */
+
+.read-btn {
+    background-color: white;
+    border: 1px solid #e1e8e4;
+    border-radius: 25px;
+    padding: 10px 15px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #34443e;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.read-btn:hover {
+    background-color: #f0f6f3;
+}
+
+
+/* =================================
+   19. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1000px) {
+
+    .checker-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .right-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .warning-card {
+        grid-column: 1 / -1;
+    }
+
+    .banner-illustration {
+        display: none;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .privacy-box {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        padding: 10px 0;
+    }
+
+    .page-banner {
+        padding: 20px;
+        flex-wrap: wrap;
+    }
+
+    .banner-text h1 {
+        font-size: 20px;
+    }
+
+    .view-rule-btn {
+        margin: 10px 0 0;
+    }
+
+    .right-column {
+        display: flex;
+    }
+
+    .warning-card p {
+        max-width: 100%;
+        margin-bottom: 40px;
+    }
+
+    .info-card {
+        padding: 15px 12px;
+    }
+
+}

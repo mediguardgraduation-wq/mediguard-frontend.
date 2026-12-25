@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1">
+  <title>Create your patient account</title>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Poppins:wght@700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link
+    rel="stylesheet"
+    href="style.css">
+</head>
+<body class="">
+<main class="auth">
+  <aside class="side">
+    <a class="brand" href="index.html">
+      <i class="bi bi-shield-fill-plus"></i>
+      MediGuard
+    </a>
+    <h1>
+      A little support.<br>
+      A <span>healthier</span> routine.
+    </h1>
+    <p>
+      Manage medications, stay connected with
+      your doctor and keep someone you trust
+      in the loop.
+    </p>
+<svg class="art" viewBox="0 0 300 220"
+  aria-hidden="true">
+<ellipse cx="40" cy="140" rx="28" ry="48"
+  fill="#C9EBDB" transform="rotate(-28 40 140)"/>
+<ellipse cx="262" cy="145" rx="28" ry="48"
+  fill="#C9EBDB" transform="rotate(40 262 145)"/>
+<circle cx="150" cy="115" r="95" fill="#F4FBF8"/>
+<circle cx="185" cy="90" r="50"
+  fill="#fff" stroke="#176B55" stroke-width="5"/><path fill="none" stroke="#176B55"
+  stroke-width="5" stroke-linecap="round"
+  d="M185 62v30h24"/><rect x="85" y="60" width="80"
+  height="100" rx="8" fill="#fff"/><rect x="85" y="60" width="80"
+  height="18" rx="6" fill="#176B55"/><path fill="none" stroke="#176B55"
+  stroke-width="8" stroke-linecap="round"
+  d="M125 110v36M107 128h36"/><rect x="145" y="148" width="58"
+  height="22" rx="11" fill="#176B55"/><circle cx="157" cy="159" r="8"
+  fill="#fff" stroke="none" stroke-width="5"/>
+</svg>
+    <div class="pill">
+      <i class="bi bi-bell"></i>
+      <div>
+        <b>Consent first. Clear reminders.</b><br>
+        Care that stays connected.
+      </div>
+    </div>
+  </aside>
+  <section class="panel">
+<h2>Create your patient account</h2>
+<p class="sub">
+  Your medication routine starts here.
+</p>
+<form
+  class="row g-3"
+  data-next="signin.html">
+<div class="col-sm-6">
+  <label class="form-label" for="full">
+    <i class="bi bi-person-fill"></i>Full name
+  </label>
+  <div class="field">
+    <input
+      id="full"
+      type="text"
+      class="form-control"
+      placeholder="Enter your full name"
+      required>
+  </div>
+</div>
+<div class="col-sm-6">
+  <label class="form-label" for="email">
+    <i class="bi bi-envelope-fill"></i>Email address
+  </label>
+  <div class="field">
+    <input
+      id="email"
+      type="email"
+      class="form-control"
+      placeholder="you@example.com"
+      required>
+  </div>
+</div>
+<div class="col-sm-6">
+  <label class="form-label" for="phone">
+    <i class="bi bi-telephone-fill"></i>Phone number
+  </label>
+  <div class="field">
+    <input
+      id="phone"
+      type="tel"
+      class="form-control"
+      placeholder="+20 10 0000 0000"
+      required>
+  </div>
+</div>
+<div class="col-sm-6">
+  <label class="form-label" for="password">
+    <i class="bi bi-lock-fill"></i>Password
+  </label>
+  <div class="field">
+    <input
+      id="password"
+      type="password"
+      class="form-control"
+      placeholder="Create a strong password"
+      minlength="8"
+      required>
+    <button type="button" class="eye"
+      aria-label="Show password">
+      <i class="bi bi-eye"></i>
+    </button>
+  </div>
+</div>
+<div class="col-sm-12">
+  <label class="form-label" for="confirm">
+    <i class="bi bi-lock-fill"></i>Confirm password
+  </label>
+  <div class="field">
+    <input
+      id="confirm"
+      type="password"
+      class="form-control"
+      placeholder="Re-enter password"
+      minlength="8"
+      required>
+    <button type="button" class="eye"
+      aria-label="Show password">
+      <i class="bi bi-eye"></i>
+    </button>
+  </div>
+</div>
+<div class="col-12 form-check ms-2 small">
+  <input
+    class="form-check-input"
+    type="checkbox"
+    id="agree"
+    required>
+  <label for="agree">
+    I agree to the
+    <a href="#">Terms of Use</a> and
+    <a href="#">Privacy Policy</a>.
+  </label>
+</div>
+<div class="col-sm-6">
+  <button
+    class="btn btn-g w-100">
+    Create account
+    <i class="bi bi-arrow-right ms-2"></i>
+  </button>
+</div>
+<div class="col-sm-6">
+  <a
+    class="btn btn-line w-100"
+    href="roles.html">
+    <i class="bi bi-arrow-repeat"></i>
+    Change account type
+  </a>
+</div>
+</form>
+<div class="note">
+  <i class="bi bi-shield-fill-plus"></i>
+  <div>
+    <b>Your data stays private.</b><br>
+    Only approved people can access your information.
+  </div>
+</div>
+<p class="demo">
+  Educational demo · Fictional patient
+  and medication data.
+</p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

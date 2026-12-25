@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediGuard | Caregiver Invitation</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="caregiver.css" rel="stylesheet">
+<style>
+  /* Invitation-only rules. Shell, sidebar, top bar, buttons and toasts live in caregiver.css */
+
+  /* ---------- 1. Banner ---------- */
+  .banner {
+    margin-top: 16px; height: 150px; border-radius: 24px;
+    background: linear-gradient(100deg, #e3f5eb 0%, #ddf2e7 58%, #d9f0e3 100%);
+    display: flex; align-items: center; padding: 0 30px 0 27px; overflow: hidden;
+  }
+  .banner .mail-circle {
+    width: 60px; height: 60px; border-radius: 50%; background: #fff; margin-bottom: 25px;
+    display: flex; align-items: center; justify-content: center; flex: none;
+  }
+  .banner .txt { margin-left: 26px; margin-bottom: 23px; min-width: 0; }
+  .banner h1 { font-size: 29px; font-weight: 800; letter-spacing: -.4px; margin: 0; line-height: 1.15; }
+  .banner p { margin: 4px 0 0; font-size: 14px; color: #3f5a50; font-weight: 500; }
+  .banner .status {
+    display: flex; align-items: center; gap: 8px; margin-top: 12px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: .75px; color: #2c7a5f;
+    text-transform: uppercase;
+  }
+  .banner .status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex: none; }
+  .banner .art { flex: none; width: 118px; height: 92px; margin-left: auto; }
+
+  /* ---------- 2. New invitation strip ---------- */
+  .notice {
+    margin-top: 25px; height: 90px; border-radius: var(--radius-card);
+    background: var(--warn-bg); display: flex; align-items: center;
+    padding: 0 26px 0 22px; gap: 16px;
+  }
+  .notice .ic {
+    width: 40px; height: 40px; border-radius: 50%; background: #fff; flex: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .notice .tag {
+    display: inline-block; background: #f7e5c6; color: var(--amber-ink);
+    font-size: 9.5px; font-weight: 800; letter-spacing: .2px; line-height: 1;
+    padding: 4px 8px 5px; border-radius: 7px;
+  }
+  .notice .t { font-size: 13.6px; font-weight: 800; line-height: 1.25; margin-top: 6px; }
+  .notice .s { font-size: 11.5px; color: #6f6553; font-weight: 500; margin-top: 3px; }
+
+  /* ---------- 3. Section head ---------- */
+  .sec-head { display: flex; align-items: center; gap: 10px; margin-top: 34px; margin-bottom: 18px; }
+  .sec-head .tile {
+    width: 32px; height: 32px; border-radius: 9px; background: var(--mint-strong);
+    display: flex; align-items: center; justify-content: center; flex: none;
+  }
+  .sec-head h2 { font-size: 19px; font-weight: 800; margin: 0; letter-spacing: -.1px; line-height: 1.15; }
+  .sec-head small { display: block; font-size: 11.5px; color: var(--ink-soft); line-height: 1.2; font-weight: 500; margin-top: 2px; }
+
+  /* ---------- 4. What happens next ---------- */
+  .steps { padding: 0 24px; }
+  .step { display: flex; align-items: flex-start; gap: 15px; padding: 13px 0 15px; }
+  .step + .step { border-top: 1px solid var(--line); }
+  .step .num {
+    width: 26px; height: 26px; border-radius: 50%; background: #dcefe4; color: #2c7a5f;
+    font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none;
+  }
+  .step .t { font-size: 13.7px; font-weight: 800; line-height: 1.3; }
+  .step .s { font-size: 12px; color: var(--ink-soft); font-weight: 500; margin-top: 2px; }
+
+  /* ---------- 5. Invitation details ---------- */
+  .details { margin-top: 26px; padding: 13px 24px 8px; }
+  .details h3 { font-size: 16.4px; font-weight: 800; margin: 0; line-height: 1.2; }
+  .details .sub { font-size: 11.8px; color: var(--ink-soft); font-weight: 500; margin-top: 3px; }
+  .details .rows { margin-top: 9px; }
+  .drow { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; }
+  .drow + .drow { border-top: 1px solid var(--line); }
+  .drow .k { font-size: 12.5px; color: var(--ink-soft); font-weight: 500; }
+  .drow .v { font-size: 12.5px; font-weight: 800; color: var(--ink); text-align: right; }
+  .drow .v.ok { color: var(--green-dark); }
+  .drow .v.no { color: var(--amber-ink); }
+
+  /* ---------- 6. Ready to decide ---------- */
+  .decide {
+    margin-top: 17px; height: 75px; border-radius: var(--radius-card);
+    background: var(--mint); display: flex; align-items: center;
+    padding: 0 22px; gap: 16px;
+  }
+  .decide .c {
+    width: 30px; height: 30px; border-radius: 50%; background: #fff; flex: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .decide .t { font-size: 13.6px; font-weight: 800; line-height: 1.25; }
+  .decide .s { font-size: 11.5px; color: var(--ink-soft); font-weight: 500; margin-top: 2px; }
+  .decide .acts { margin-left: auto; display: flex; align-items: center; gap: 12px; flex: none; }
+  .decide .btn-ghost { height: 40px; border-radius: 20px; padding: 0 22px; background: #fff; }
+  .decide .btn-dark { height: 40px; border-radius: 20px; padding: 0 20px; }
+  .decide .btn-ghost:disabled, .decide .btn-dark:disabled { opacity: .55; cursor: default; }
+
+  /* ---------- Decline confirmation ---------- */
+  .mg-modal .modal-content { border: 0; border-radius: 20px; padding: 6px; }
+  .mg-modal .modal-body { padding: 22px 20px 6px; }
+  .mg-modal .ic {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--amber-bg);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mg-modal h4 { font-size: 17px; font-weight: 800; margin: 16px 0 0; }
+  .mg-modal p { font-size: 12.5px; color: var(--ink-soft); font-weight: 500; margin: 6px 0 0; line-height: 1.55; }
+  .mg-modal .modal-footer { border: 0; padding: 18px 20px 18px; gap: 10px; }
+  .mg-modal .btn-ghost, .mg-modal .btn-dark { height: 40px; border-radius: 20px; padding: 0 20px; }
+  .mg-modal .btn-dark { background: #b4544a; }
+  .mg-modal .btn-dark:hover { background: #9d463d; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 907.98px) {
+    .banner { padding-right: 24px; }
+    .banner h1 { font-size: 26px; }
+    .banner .art { width: 96px; height: 76px; }
+  }
+  @media (max-width: 745.98px) {
+    .banner .art { display: none; }
+  }
+  @media (max-width: 648.98px) {
+    .banner { height: auto; min-height: 150px; padding: 24px; }
+    .banner .txt { margin-left: 18px; }
+    .notice { flex-wrap: wrap; }
+    .decide { flex-wrap: wrap; }
+    .decide .acts { margin-left: 46px; }
+  }
+</style>
+</head>
+<body data-page="caregiver-connected-patient">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="sb-card">
+      <div class="brand">
+        <svg width="25" height="27" viewBox="0 0 24 26" fill="none"><path d="M12 1.5l9 3.3v7.2c0 5.4-3.7 9.6-9 12-5.3-2.4-9-6.6-9-12V4.8l9-3.3z" fill="#0f5132"/><path d="M12 8v8M8 12h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>MediGuard</span>
+      </div>
+      <div class="role-pill">CAREGIVER</div>
+
+      <ul class="nav-list">
+        <li><a data-nav class="nav-link-x" href="caregiver-overview.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          Overview</a></li>
+        <li><a data-nav class="nav-link-x" href="caregiver-notifications.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+          Notifications <span class="nav-badge" data-badge>1</span></a></li>
+        <li><a data-nav class="nav-link-x" href="caregiver-connected-patient.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+          Connected Patient</a></li>
+        <li><a data-nav class="nav-link-x" href="caregiver-settings.html">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
+          Settings</a></li>
+      </ul>
+
+      <div class="sb-bottom">
+        <div class="privacy-card">
+          <div class="t"><svg width="14" height="15" viewBox="0 0 24 26" fill="none"><path d="M12 1.5l9 3.3v7.2c0 5.4-3.7 9.6-9 12-5.3-2.4-9-6.6-9-12V4.8l9-3.3z" fill="#0f5132"/><path d="M12 8v8M8 12h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Your privacy matters</div>
+          <p>Only approved people can access your information.</p>
+        </div>
+        <button class="signout" data-signout id="signOutBtn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+          <span class="lbl">Sign out</span>
+        </button>
+      </div>
+
+      <svg class="leaf-art" viewBox="0 0 125 90" fill="none">
+        <path d="M0 90V68C30 64 62 58 125 34V90Z" fill="#e0f3ea"/>
+        <path d="M6 90C4 74 12 62 24 54C28 70 22 84 14 90Z" fill="#cdeadd"/>
+        <path d="M43 80C28 64 28 34 43 2C58 34 58 64 43 80Z" fill="#a9dfcb"/>
+        <path d="M36 90C38 74 56 66 78 68C74 82 60 90 46 90Z" fill="#92d3b8"/>
+        <path d="M105 6v22M94 17h22" stroke="#a9dfcb" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <div class="topbar">
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-bs-toggle="dropdown" data-bs-offset="0,10" aria-expanded="false" aria-label="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+          <span class="bell-badge" data-badge>1</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end mg-menu" style="min-width:290px">
+          <li class="menu-head">Notifications</li>
+          <li><a class="dropdown-item" href="caregiver-notifications.html"><span class="dot"></span><span><span data-cg="alertTitle">Mousa has an unconfirmed dose</span><span class="sub">The <span data-cg="lateTime">2:00 PM</span> dose wasn't confirmed</span></span></a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="caregiver-notifications.html">View all notifications</a></li>
+        </ul>
+      </div>
+      <div class="dropdown">
+        <button class="user-btn" type="button" data-bs-toggle="dropdown" data-bs-offset="0,10" aria-expanded="false">
+          <span class="avatar" data-cg="caregiver.initials">ZE</span>
+          <span class="user-name" data-cg="caregiver.short">Zohour Essa</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3f5a50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end mg-menu">
+          <li class="menu-head">Caregiver account</li>
+          <li><a class="dropdown-item" href="caregiver-settings.html">Account settings</a></li>
+          <li><a class="dropdown-item" href="caregiver-connected-patient.html">Connected patient</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="#" data-signout id="menuSignOut">Sign out</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ---------- Banner ---------- -->
+    <section class="banner">
+      <div class="mail-circle">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0f5132" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="5" width="18.8" height="14" rx="3"/><path d="M3.6 6.6l7.2 5.6a2 2 0 0 0 2.4 0l7.2-5.6"/></svg>
+      </div>
+      <div class="txt">
+        <h1><span data-cg="patient.first">Mousa</span> invited you</h1>
+        <p><span data-cg="patient.name">Mousa Hassan</span> wants you to be his caregiver.</p>
+        <div class="status"><span class="dot"></span><span id="bannerStatus" data-cg="invitation.status">Waiting for your response</span></div>
+      </div>
+      <svg class="art" viewBox="0 0 118 92" fill="none" aria-hidden="true">
+        <rect x="14" y="26" width="62" height="46" rx="9" stroke="#0f5132" stroke-width="3.4"/>
+        <path d="M17 30l24.5 19a5 5 0 0 0 6.2 0L72.5 30" stroke="#0f5132" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M96 44c0-12 8-20 20-21 0 12-8 20-20 21z" fill="#b7e2cd"/>
+        <path d="M96 44c8-1 16-8 20-21" stroke="#a5d9c1" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M86 4v18M77 13h18" stroke="#e5a83c" stroke-width="3.6" stroke-linecap="round"/>
+      </svg>
+    </section>
+
+    <!-- ---------- New invitation strip ---------- -->
+    <div class="notice">
+      <div class="ic">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d9912a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.2M12 17.2h.01"/></svg>
+      </div>
+      <div>
+        <span class="tag">New invitation</span>
+        <div class="t"><span data-cg="patient.name">Mousa Hassan</span> is waiting for your response.</div>
+        <div class="s">Nothing is shared until you accept. You can decline if you're not the right person.</div>
+      </div>
+    </div>
+
+    <!-- ---------- What happens next ---------- -->
+    <div class="sec-head">
+      <div class="tile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2c7a5f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3v6.1c0 4.4-3.1 8-7.5 9.9-4.4-1.9-7.5-5.5-7.5-9.9V5.8l7.5-3z"/><path d="M8.8 12.1l2.2 2.2 4.2-4.4"/></svg>
+      </div>
+      <div>
+        <h2>What happens next</h2>
+        <small>Three short steps, all controlled by you.</small>
+      </div>
+    </div>
+
+    <div class="card-w steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div><div class="t">You review the invitation</div><div class="s">You see his name and can ask him anything first.</div></div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div><div class="t">You accept or decline</div><div class="s">It's your choice, and you can change it later.</div></div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div><div class="t">He's notified either way</div><div class="s">If you accept, his doses and alerts appear for you.</div></div>
+      </div>
+    </div>
+
+    <!-- ---------- Invitation details ---------- -->
+    <div class="card-w details">
+      <h3>Invitation details</h3>
+      <div class="sub">Received and waiting.</div>
+      <div class="rows">
+        <div class="drow"><span class="k">Patient</span><span class="v" data-cg="patient.name">Mousa Hassan</span></div>
+        <div class="drow"><span class="k">Received</span><span class="v" data-cg="invitation.received">2 Dec 2026</span></div>
+        <div class="drow"><span class="k">Status</span><span class="v" id="detailStatus" data-cg="invitation.status">Waiting for your response</span></div>
+      </div>
+    </div>
+
+    <!-- ---------- Ready to decide ---------- -->
+    <div class="decide">
+      <div class="c"><svg width="16" height="16" style="color:#2c7a5f"><use href="#i-check"/></svg></div>
+      <div>
+        <div class="t">Ready to decide?</div>
+        <div class="s">You can accept or decline the invitation any time.</div>
+      </div>
+      <div class="acts">
+        <button class="btn-ghost" type="button" id="declineBtn">Decline</button>
+        <button class="btn-dark" type="button" id="acceptBtn">
+          <span id="acceptLbl">Accept invitation</span>
+          <svg width="15" height="15" id="acceptIcon"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ---------- Decline confirmation ---------- -->
+<div class="modal fade mg-modal" id="declineModal" tabindex="-1" aria-labelledby="declineTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:410px">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d9912a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.2M12 17.2h.01"/></svg>
+        </div>
+        <h4 id="declineTitle">Decline the invitation?</h4>
+        <p><span data-cg="patient.name">Mousa Hassan</span> will see that you declined, but he won't see why. You can accept a new invitation from him later.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" type="button" data-bs-dismiss="modal">Keep it</button>
+        <button class="btn-dark" type="button" id="confirmDecline">Decline invitation</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="caregiver.js"></script>
+<script>
+  /* Invitation-only behaviour */
+  CG.onReady(function () {
+    var acceptBtn = document.getElementById('acceptBtn');
+    var declineBtn = document.getElementById('declineBtn');
+    var acceptLbl = document.getElementById('acceptLbl');
+    var acceptIcon = document.getElementById('acceptIcon');
+    var bannerStatus = document.getElementById('bannerStatus');
+    var detailStatus = document.getElementById('detailStatus');
+    var modalEl = document.getElementById('declineModal');
+    var modal = new bootstrap.Modal(modalEl);
+    var done = false;
+
+    function lock() {
+      done = true;
+      acceptBtn.disabled = true;
+      declineBtn.disabled = true;
+    }
+
+    /* Accept: status becomes accepted, then move on to the connected patient page */
+    acceptBtn.addEventListener('click', function () {
+      if (done) return;
+      lock();
+      bannerStatus.textContent = 'Invitation accepted';
+      detailStatus.textContent = 'Accepted';
+      detailStatus.className = 'v ok';
+      acceptLbl.textContent = 'Accepted';
+      acceptIcon.outerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      CG.toast("You're now " + CG.data.patient.first + "'s caregiver.");
+      setTimeout(function () { location.href = CG.PAGES.patient; }, 1200);
+    });
+
+    /* Decline: confirm first, then show the declined state */
+    declineBtn.addEventListener('click', function () {
+      if (done) return;
+      modal.show();
+    });
+
+    document.getElementById('confirmDecline').addEventListener('click', function () {
+      modal.hide();
+      lock();
+      bannerStatus.textContent = 'Invitation declined';
+      detailStatus.textContent = 'Declined';
+      detailStatus.className = 'v no';
+      acceptLbl.textContent = 'Declined';
+      CG.toast('Invitation declined. ' + CG.data.patient.first + ' has been told.');
+    });
+  });
+</script>
+</body>
+</html>
