@@ -8,9 +8,9 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>MediGuard - Doctor Dashboard</title>
+    <title>MediGuard - My Patients</title>
 
-    <link rel="stylesheet" href="css/doctor.css">
+    <link rel="stylesheet" href="my-patients.css">
 
 </head>
 
@@ -18,7 +18,7 @@
 
     <div class="dashboard">
 
-        <!-- ========== SIDEBAR ========== -->
+        <!-- SIDEBAR -->
 
         <aside class="sidebar">
 
@@ -34,24 +34,22 @@
 
             </div>
 
-           
+            <nav class="navigation">
 
-              <nav class="navigation">
+                <a href="../doctor-dashboard/doctor-dashboard.html" class="nav-link">🏠 Overview</a>
 
-    <a href="../Doctor1/index.html" class="nav-link">🏠 Overview</a>
+<a href="../my-patients/my-patients.html" class="nav-link">👥 My Patients</a>
 
-<a href="../Doctor2/index.html" class="nav-link">👥 My Patients</a>
+<a href="../follow-requests/follow-requests.html" class="nav-link">👤 Follow Requests</a>
 
-<a href="../Doctor10/index.html" class="nav-link">👤 Follow Requests</a>
+<a href="../prescriptions/prescriptions.html" class="nav-link">📋 Prescriptions</a>
 
-<a href="../Doctor4/index.html" class="nav-link">📋 Prescriptions</a>
+<a href="../drug-interaction-checker/drug-interaction-checker.html" class="nav-link">🛡️ Interaction Checker</a>
 
-<a href="../Doctor6/index.html" class="nav-link">🛡️ Interaction Checker</a>
+<a href="../notifications/notifications.html" class="nav-link">🔔 Notifications</a>
+            </nav>
 
-<a href="../Doctor11/index.html" class="nav-link">🔔 Notifications</a>
-
-</nav> 
-            <!-- Privacy Box -->
+            <!-- PRIVACY BOX -->
 
             <div class="privacy-box">
 
@@ -65,7 +63,7 @@
 
             </div>
 
-            <!-- Sign Out -->
+            <!-- SIGN OUT -->
 
             <button class="sign-out">
 
@@ -75,11 +73,11 @@
 
         </aside>
 
-        <!-- ========== MAIN CONTENT ========== -->
+        <!-- MAIN CONTENT -->
 
         <main class="main-content">
 
-            <!-- Top Bar -->
+            <!-- TOP BAR -->
 
             <header class="top-bar">
 
@@ -105,47 +103,61 @@
 
             </header>
 
-            <!-- Welcome Section -->
+            <!-- PAGE HEADER -->
 
-            <section class="welcome-section">
+            <section class="page-banner">
 
-                <div class="welcome-icon">
+                <div class="banner-icon">
 
-                    🩺
+                    👥
 
                 </div>
 
-                <div class="welcome-text">
+                <div class="banner-text">
 
-                    <h1>Welcome, Dr. Eman</h1>
+                    <h1>My patients</h1>
 
                     <p>
 
-                        A clear view of your patients and prescriptions.
+                        Everyone under your care, in one list.
 
                     </p>
 
+                    <span class="patients-summary">
+
+                        <span class="summary-dot"></span>
+
+                        2 APPROVED · 2 PENDING
+
+                    </span>
+
                 </div>
 
-                <button class="open-patients-btn">
+                <button class="follow-request-btn">
 
-                    Open my patients
+                    Send follow request
 
                 </button>
 
-                <div class="welcome-illustration">
+                <div class="banner-illustration">
 
-                    👨‍⚕️ 💚
+                    <span class="person person-one"></span>
+
+                    <span class="person person-two"></span>
+
+                    <span class="person person-three"></span>
+
+                    <span class="heart">♥</span>
 
                 </div>
 
             </section>
 
-            <!-- Statistics Cards -->
+            <!-- STATISTICS -->
 
             <section class="statistics">
 
-                <!-- Approved Patients -->
+                <!-- APPROVED -->
 
                 <div class="stat-card green-card">
 
@@ -157,7 +169,7 @@
 
                     <div class="stat-info">
 
-                        <h2>2</h2>
+                        <h2>12</h2>
 
                         <p>Approved patients</p>
 
@@ -165,7 +177,7 @@
 
                 </div>
 
-                <!-- Pending Requests -->
+                <!-- PENDING -->
 
                 <div class="stat-card yellow-card">
 
@@ -177,7 +189,7 @@
 
                     <div class="stat-info">
 
-                        <h2>2</h2>
+                        <h2>3</h2>
 
                         <p>Pending requests</p>
 
@@ -185,7 +197,7 @@
 
                 </div>
 
-                <!-- Awaiting Approval -->
+                <!-- DRAFT -->
 
                 <div class="stat-card blue-card">
 
@@ -199,7 +211,7 @@
 
                         <h2>2</h2>
 
-                        <p>Awaiting approval</p>
+                        <p>Draft prescriptions</p>
 
                     </div>
 
@@ -207,7 +219,7 @@
 
             </section>
 
-            <!-- Patients Section -->
+            <!-- PATIENTS SECTION -->
 
             <section class="patients-section">
 
@@ -221,11 +233,11 @@
 
                     <div>
 
-                        <h3>Patients to review</h3>
+                        <h3>Patients</h3>
 
                         <p>
 
-                            Records you have approved access to.
+                            Everyone under your care, in one list.
 
                         </p>
 
@@ -233,11 +245,11 @@
 
                 </div>
 
-                <!-- Patients List -->
+                <!-- PATIENTS LIST -->
 
                 <div class="patients-list">
 
-                    <!-- Patient 1 -->
+                    <!-- PATIENT 1 -->
 
                     <div class="patient-row">
 
@@ -251,25 +263,29 @@
 
                             <h4>Mousa Hassan</h4>
 
-                            <p>Hypertension · MG-001</p>
+                            <p>
+
+                                Hypertension · MG-001
+
+                            </p>
 
                         </div>
 
                         <span class="status approved">
 
-                            Access approved
+                            Approved
 
                         </span>
 
-                        <button class="record-btn">
+                        
+<a href="../patient-record/patient-record.html" class="record-btn">
 
-                            Open record →
+    Open record →
 
-                        </button>
-
+</a>
                     </div>
 
-                    <!-- Patient 2 -->
+                    <!-- PATIENT 2 -->
 
                     <div class="patient-row">
 
@@ -281,15 +297,19 @@
 
                         <div class="patient-info">
 
-                            <h4>Zahoor Ahmed</h4>
+                            <h4>Zohour Ahmed</h4>
 
-                            <p>Patient record · MG-002</p>
+                            <p>
+
+                                Diabetes · MG-002
+
+                            </p>
 
                         </div>
 
                         <span class="status approved">
 
-                            Access approved
+                            Approved
 
                         </span>
 
@@ -301,7 +321,7 @@
 
                     </div>
 
-                    <!-- Patient 3 -->
+                    <!-- PATIENT 3 -->
 
                     <div class="patient-row">
 
@@ -315,7 +335,11 @@
 
                             <h4>Salma Youssef</h4>
 
-                            <p>Asthma · MG-003</p>
+                            <p>
+
+                                Asthma · MG-003
+
+                            </p>
 
                         </div>
 
@@ -327,7 +351,43 @@
 
                         <button class="review-btn">
 
-                            View request →
+                            View request
+
+                        </button>
+
+                    </div>
+
+                    <!-- PATIENT 4 -->
+
+                    <div class="patient-row">
+
+                        <div class="patient-avatar purple-avatar">
+
+                            👤
+
+                        </div>
+
+                        <div class="patient-info">
+
+                            <h4>Karim Adel</h4>
+
+                            <p>
+
+                                Hypertension · MG-004
+
+                            </p>
+
+                        </div>
+
+                        <span class="status pending">
+
+                            Pending
+
+                        </span>
+
+                        <button class="review-btn">
+
+                            View request
 
                         </button>
 
@@ -337,45 +397,13 @@
 
             </section>
 
-            <!-- Interaction Warning -->
-
-            <section class="interaction-warning">
-
-                <div class="warning-icon">
-
-                    ⚠️
-
-                </div>
-
-                <div class="warning-text">
-
-                    <h4>Check before you approve</h4>
-
-                    <p>
-
-                        Interaction results use a limited, documented
-
-                        rule set and need clinical review.
-
-                    </p>
-
-                </div>
-
-                <button class="interaction-btn">
-
-                    Open interaction checker →
-
-                </button>
-
-            </section>
-
         </main>
 
     </div>
 
-    <!-- JavaScript -->
+    <!-- JAVASCRIPT -->
 
-    <script src="script.js"></script>
+    <script src="my-patients.js"></script>
 
 </body>
 

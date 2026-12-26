@@ -49,6 +49,11 @@ navLinks.forEach(function(link) {
 });
 
 
+
+
+
+    
+
 /* =================================
    3. CHECK INTERACTION
 ================================= */
@@ -58,35 +63,24 @@ interactionForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const medicineOne = firstMedication.value;
-
     const medicineTwo = secondMedication.value;
 
-
-    // Prevent selecting the same medication
-
     if (medicineOne === medicineTwo) {
-
         alert("Please choose two different medications.");
-
         return;
-
     }
-
-
-    // Demo result only
 
     resultMessage.className = "result-message show warning";
 
-    resultMessage.textContent =
-        "Comparison submitted successfully. This is a demonstration only. " +
-        "No real interaction database was checked. " +
-        "A qualified clinician must review the medications.";
-
-    console.log("Selected medications:", medicineOne, medicineTwo);
+    resultMessage.innerHTML = `
+        <p>No Matching Rule Found</p>
+        <a href="../interaction-checker-no-matching-rule/interaction-checker-no-matching-rule.html" class="check-btn">
+            View details →
+        </a>
+        <p>This is a demonstration only.</p>
+    `;
 
 });
-
-
 /* =================================
    4. VIEW RULE SET
 ================================= */
